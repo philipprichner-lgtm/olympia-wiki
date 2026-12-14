@@ -20,7 +20,7 @@ Resultate aller Olympischen Winterspiele von 1924 bis 2026. Regeln: siehe `CLAUD
 | 1976 | [[1976-innsbruck\|Innsbruck]] | Österreich | stub |
 | 1980 | [[1980-lake-placid\|Lake Placid]] | USA | stub |
 | 1984 | [[1984-sarajevo\|Sarajevo]] | Jugoslawien | stub |
-| 1988 | [[1988-calgary\|Calgary]] | Kanada | stub |
+| 1988 | [[1988-calgary\|Calgary]] | Kanada | entwurf |
 | 1992 | [[1992-albertville\|Albertville]] | Frankreich | entwurf |
 | 1994 | [[1994-lillehammer\|Lillehammer]] | Norwegen | entwurf |
 | 1998 | [[1998-nagano\|Nagano]] | Japan | entwurf |

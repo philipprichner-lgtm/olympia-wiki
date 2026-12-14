@@ -109,3 +109,11 @@
 - Historische Nationen EUN (Vereintes Team) und TCH (Tschechoslowakei) neu, getrennt geführt; nicht auf der Weltkarte.
   Dazu Luxemburg (LUX) und Nordkorea (PRK), auch in der App-Weltkarte.
   1994–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Calgary 1988
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1988 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 138 Einträge, 46 Wettbewerbe, 17 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 46 / 46 / 46 = 138.
+- Keine nachträglichen Medaillenänderungen, keine Gleichstände.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1423 Athleten, Hauptartikel 1426. Übernommen: Hauptartikel.
+- Historische Nationen URS, GDR, FRG und YUG neu, getrennt geführt; nicht auf der Weltkarte.
+  Schreibweise «20 kilometre freestyle» ergänzt. 1992–2026 danach neu importiert, Daten byte-genau unverändert.

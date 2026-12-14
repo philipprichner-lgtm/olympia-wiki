@@ -26,7 +26,7 @@ SERIEN = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a
 PLUS, MINUS = "#257de0", "#ec4647"  # divergierend: Zunahme blau, Abnahme rot
 PLOT_CFG = {"displayModeBar": False}
 
-# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026, EUN 1992 und TCH umfassen mehrere heutige Länder und fehlen deshalb)
+# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026, EUN 1992, URS, TCH, YUG, GDR und FRG entsprechen keinem heutigen Land und fehlen deshalb)
 ISO3 = {
     "NOR": "NOR", "USA": "USA", "NED": "NLD", "ITA": "ITA", "GER": "DEU", "FRA": "FRA",
     "SWE": "SWE", "SUI": "CHE", "AUT": "AUT", "JPN": "JPN", "CAN": "CAN", "CHN": "CHN",
@@ -256,6 +256,25 @@ with tab5:
     st.caption(f"{len(r)} Einträge")
 
 # ---------------------------------------------------------------- 6 Vergleich über die Jahre
+# Nationen, die es nur in einem Zeitraum gab (erstes, letztes Jahr; None = offen).
+# Ausserhalb davon zeigt der Verlauf eine Lücke statt 0 Medaillen.
+ZEITRAUM = {
+    "Deutschland": (1992, None), "DDR": (None, 1988), "BR Deutschland": (None, 1988),
+    "Sowjetunion": (None, 1988), "Vereintes Team": (1992, 1992), "Russland": (1994, 2014),
+    "Tschechoslowakei": (None, 1992), "Tschechien": (1994, None), "Slowakei": (1994, None),
+    "Jugoslawien": (None, 1992), "Slowenien": (1992, None), "Kroatien": (1992, None),
+    "Estland": (1992, None), "Lettland": (1992, None), "Ukraine": (1994, None),
+    "Belarus": (1994, None), "Kasachstan": (1994, None), "Usbekistan": (1994, None),
+    "Georgien": (1994, None),
+}
+
+
+def gab_es(nation, jahr):
+    von, bis = ZEITRAUM.get(nation, (None, None))
+    j = int(jahr)
+    return (von is None or j >= von) and (bis is None or j <= bis)
+
+
 with tab6:
     if len(alle_jahre) < 2:
         st.info("Für einen Vergleich braucht es mindestens zwei erfasste Spiele in data/.")
@@ -294,12 +313,14 @@ with tab6:
                 fig = go.Figure()
                 for i, n in enumerate(wahl):
                     reihe = (lang[lang["nation"] == n].set_index("jahr")[mass]
-                             .reindex(jahre_v, fill_value=0))
+                             .reindex(jahre_v, fill_value=0).astype(float))
+                    reihe[[not gab_es(n, j) for j in jahre_v]] = float("nan")
                     fig.add_scatter(
                         x=jahre_v, y=reihe.values, name=n, mode="lines+markers+text",
                         line=dict(color=SERIEN[i], width=2),
                         marker=dict(size=9, color=SERIEN[i], line=dict(color="white", width=2)),
-                        text=[""] * (len(reihe) - 1) + [f"  {n}"], textposition="middle right",
+                        text=[f"  {n}" if k == reihe.reset_index(drop=True).last_valid_index() else ""
+                              for k in range(len(reihe))], textposition="middle right",
                         textfont=dict(color=TEXT_2, size=12), cliponaxis=False,
                         hovertemplate=f"<b>{n}</b> %{{x}}: %{{y}} {mass}<extra></extra>")
                 fig.update_layout(
@@ -342,5 +363,5 @@ with tab6:
             with st.expander("Als Tabelle"):
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
-            st.caption("EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
-                       "zusammengezählt. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")
+            st.caption("URS (bis 1988), EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
+                       "zusammengezählt; Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

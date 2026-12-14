@@ -34,6 +34,8 @@ SPIELE = {
            "wettbewerbe": 61},
     1992: {"slug": "1992-albertville", "ort": "Albertville", "abruf": "2026-12-14",
            "wettbewerbe": 57},
+    1988: {"slug": "1988-calgary", "ort": "Calgary", "abruf": "2026-12-14",
+           "wettbewerbe": 46},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -71,6 +73,8 @@ NATIONEN = {  # englischer Name (Wikipedia) -> (IOC-Code, deutscher Name)
     "Liechtenstein": ("LIE", "Liechtenstein"), "Uzbekistan": ("UZB", "Usbekistan"),
     "Unified Team": ("EUN", "Vereintes Team"), "Czechoslovakia": ("TCH", "Tschechoslowakei"),
     "Luxembourg": ("LUX", "Luxemburg"), "North Korea": ("PRK", "Nordkorea"),
+    "Soviet Union": ("URS", "Sowjetunion"), "East Germany": ("GDR", "DDR"),
+    "West Germany": ("FRG", "BR Deutschland"), "Yugoslavia": ("YUG", "Jugoslawien"),
 }
 # Teams ohne eigenes Land im Medaillenspiegel-Rang (vom IOC nicht gewertet)
 OHNE_RANG = {"AIN"}
@@ -179,6 +183,8 @@ WETTBEWERB = {
     "15 km classical": "15 km klassisch", "30 km classical": "30 km klassisch",
     "30 km freestyle": "30 km Freistil", "50 km freestyle": "50 km Freistil",
     "15 km freestyle pursuit": "15 km Freistil Verfolgung",
+    # Schreibweisen 1988
+    "20 kilometre freestyle": "20 km Freistil",
     # Schreibweisen 1994
     "5 kilometre classical": "5 km klassisch",
     "10 kilometre freestyle pursuit": "10 km Freistil Verfolgung",
