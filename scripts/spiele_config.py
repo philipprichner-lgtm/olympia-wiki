@@ -36,6 +36,8 @@ SPIELE = {
            "wettbewerbe": 57},
     1988: {"slug": "1988-calgary", "ort": "Calgary", "abruf": "2026-12-14",
            "wettbewerbe": 46},
+    1984: {"slug": "1984-sarajevo", "ort": "Sarajevo", "abruf": "2026-12-14",
+           "wettbewerbe": 39},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -115,6 +117,11 @@ WETTBEWERB_SPORT = {
     # Schreibweisen 2002
     ("Curling", "Men's"): "Turnier", ("Curling", "Women's"): "Turnier",
     # Schreibweisen 1998 (Biathlon nur mit Distanz)
+    # Schreibweisen 1984
+    ("Figure skating", "Men"): "Einzel", ("Figure skating", "Ladies"): "Einzel",
+    ("Nordic combined", "individual"): "Einzel",
+    ("Ski jumping", "normal hill"): "Normalschanze Einzel",
+    ("Ski jumping", "large hill"): "Grossschanze Einzel",
     ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
     ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",
     ("Biathlon", "4 × 7.5 km"): "Staffel", ("Biathlon", "4 x 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
@@ -183,6 +190,11 @@ WETTBEWERB = {
     "15 km classical": "15 km klassisch", "30 km classical": "30 km klassisch",
     "30 km freestyle": "30 km Freistil", "50 km freestyle": "50 km Freistil",
     "15 km freestyle pursuit": "15 km Freistil Verfolgung",
+    # Schreibweisen 1984 (Langlauf ohne Stilangabe in der Quelle)
+    "5 km": "5 km", "20 km": "20 km",
+    "4 × 10 km": "Staffel 4 × 10 km", "4 × 5 km": "Staffel 4 × 5 km",
+    "1,000 metres": "1000 m", "1,500 metres": "1500 m", "3,000 metres": "3000 m",
+    "5,000 metres": "5000 m",
     # Schreibweisen 1988
     "20 kilometre freestyle": "20 km Freistil",
     # Schreibweisen 1994

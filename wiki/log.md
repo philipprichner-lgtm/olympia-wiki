@@ -117,3 +117,11 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1423 Athleten, Hauptartikel 1426. Übernommen: Hauptartikel.
 - Historische Nationen URS, GDR, FRG und YUG neu, getrennt geführt; nicht auf der Weltkarte.
   Schreibweise «20 kilometre freestyle» ergänzt. 1992–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Sarajevo 1984
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1984 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 117 Einträge, 39 Wettbewerbe, 17 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 39 / 39 / 39 = 117.
+- Keine nachträglichen Medaillenänderungen, keine Gleichstände.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1272 Athleten, Hauptartikel 1273. Übernommen: Hauptartikel.
+- Schreibweisen 1984 ergänzt (Langlauf ohne Stilangabe, «1,000 metres» usw., Eiskunstlauf «Men»/«Ladies»).
+  1988–2026 danach neu importiert, Daten byte-genau unverändert.

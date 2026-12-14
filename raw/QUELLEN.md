@@ -26,6 +26,8 @@
 | `wikipedia-1992-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1992_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`d6681af6…`). |
 | `wikipedia-1988-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1988_Winter_Olympics_medal_table | 2026-12-14 | Keine Gleichstände, keine aberkannten Medaillen. Totale 46 / 46 / 46 = 138. |
 | `wikipedia-1988-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1988_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`567e4fb9…`). |
+| `wikipedia-1984-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1984_Winter_Olympics_medal_table | 2026-12-14 | Keine Gleichstände, keine aberkannten Medaillen. Totale 39 / 39 / 39 = 117. |
+| `wikipedia-1984-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1984_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`346ebb27…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -40,3 +42,4 @@ Eckdaten 1998 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1998
 Eckdaten 1994 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1994_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1992 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1992_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1988 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1988_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1984 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1984_Winter_Olympics (nicht als Datei gespeichert).
