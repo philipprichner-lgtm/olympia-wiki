@@ -20,6 +20,8 @@
 | `wikipedia-2002-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2002_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`28c27193…`); Bob-Schlitten («Germany (GER-1)») auf die Nation gekürzt, Fussnoten in Wettbewerbsnamen entfernt. Bereits auf dem Stand des Medaillenspiegels. |
 | `wikipedia-1998-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1998_Winter_Olympics_medal_table | 2026-12-14 | Keine aberkannten Medaillen; drei Gleichstände. Totale 69 / 68 / 68 = 205. |
 | `wikipedia-1998-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1998_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`96c653f8…`). Im Zweierbob steht die Bronze-Zeile zwischen den beiden Gold-Zeilen (Reihenfolge der Quelltabelle). |
+| `wikipedia-1994-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1994_Winter_Olympics_medal_table | 2026-12-14 | Keine Gleichstände, keine aberkannten Medaillen. Totale 61 / 61 / 61 = 183. |
+| `wikipedia-1994-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1994_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`e45de7c2…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -31,3 +33,4 @@ Eckdaten 2010 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2010
 Eckdaten 2006 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2006_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 2002 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2002_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1998 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1998_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1994 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1994_Winter_Olympics (nicht als Datei gespeichert).

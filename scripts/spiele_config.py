@@ -30,6 +30,8 @@ SPIELE = {
            "wettbewerbe": 78},
     1998: {"slug": "1998-nagano", "ort": "Nagano", "abruf": "2026-12-14",
            "wettbewerbe": 68},
+    1994: {"slug": "1994-lillehammer", "ort": "Lillehammer", "abruf": "2026-12-14",
+           "wettbewerbe": 61},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -64,7 +66,7 @@ NATIONEN = {  # englischer Name (Wikipedia) -> (IOC-Code, deutscher Name)
     "Individual Neutral Athletes": ("AIN", "Individuelle Neutrale Athleten"),
     "ROC": ("ROC", "ROC"), "Russia": ("RUS", "Russland"), "Croatia": ("CRO", "Kroatien"),
     "Olympic Athletes from Russia": ("OAR", "Olympische Athleten aus Russland"),
-    "Liechtenstein": ("LIE", "Liechtenstein"),
+    "Liechtenstein": ("LIE", "Liechtenstein"), "Uzbekistan": ("UZB", "Usbekistan"),
 }
 # Teams ohne eigenes Land im Medaillenspiegel-Rang (vom IOC nicht gewertet)
 OHNE_RANG = {"AIN"}
@@ -107,7 +109,7 @@ WETTBEWERB_SPORT = {
     # Schreibweisen 1998 (Biathlon nur mit Distanz)
     ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
     ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",
-    ("Biathlon", "4 × 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
+    ("Biathlon", "4 × 7.5 km"): "Staffel", ("Biathlon", "4 x 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
 }
 WETTBEWERB = {
     "Downhill": "Abfahrt", "Super-G": "Super-G", "Giant slalom": "Riesenslalom",
@@ -173,6 +175,10 @@ WETTBEWERB = {
     "15 km classical": "15 km klassisch", "30 km classical": "30 km klassisch",
     "30 km freestyle": "30 km Freistil", "50 km freestyle": "50 km Freistil",
     "15 km freestyle pursuit": "15 km Freistil Verfolgung",
+    # Schreibweisen 1994
+    "5 kilometre classical": "5 km klassisch",
+    "10 kilometre freestyle pursuit": "10 km Freistil Verfolgung",
+    "15 kilometre freestyle pursuit": "15 km Freistil Verfolgung",
     "Combined 5 km + 10 km pursuit": "Verfolgung 5 km + 10 km",
     "4 × 10 km relay": "Staffel 4 × 10 km", "4 × 5 km relay": "Staffel 4 × 5 km",
     "Individual, normal hill": "Normalschanze Einzel", "Individual, large hill": "Grossschanze Einzel",

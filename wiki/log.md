@@ -92,3 +92,11 @@
 - **Abweichende Eckdaten:** Hauptartikel 2180 Athleten, IOC-Website laut Medaillenspiegel-Artikel 2176. Übernommen: 2180.
 - Konfiguration: Schreibweisen 1998 ergänzt (Biathlon nur mit Distanz, Tausendertrennzeichen im Eisschnelllauf).
   2002–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Lillehammer 1994
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1994 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 183 Einträge, 61 Wettbewerbe, 22 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 61 / 61 / 61 = 183.
+- Keine nachträglichen Medaillenänderungen, keine Gleichstände.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1737 Athleten, Hauptartikel 1738. Übernommen: Hauptartikel.
+- Konfiguration: Nation Usbekistan (UZB) ergänzt, auch in der App-Weltkarte; Schreibweisen 1994 ergänzt.
+  1998–2026 danach neu importiert, Daten byte-genau unverändert.

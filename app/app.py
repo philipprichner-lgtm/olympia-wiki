@@ -33,7 +33,7 @@ ISO3 = {
     "KOR": "KOR", "AUS": "AUS", "GBR": "GBR", "CZE": "CZE", "SLO": "SVN", "ESP": "ESP",
     "BRA": "BRA", "KAZ": "KAZ", "POL": "POL", "NZL": "NZL", "FIN": "FIN", "LAT": "LVA",
     "DEN": "DNK", "EST": "EST", "GEO": "GEO", "BUL": "BGR", "BEL": "BEL", "HUN": "HUN",
-    "SVK": "SVK", "BLR": "BLR", "UKR": "UKR", "LIE": "LIE", "RUS": "RUS", "CRO": "HRV",
+    "SVK": "SVK", "BLR": "BLR", "UKR": "UKR", "LIE": "LIE", "UZB": "UZB", "RUS": "RUS", "CRO": "HRV",
     "ROC": "RUS",  # 2022: Russisches Olympisches Komitee
     "OAR": "RUS",  # 2018: Olympic Athletes from Russia
 }
