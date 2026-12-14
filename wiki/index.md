@@ -24,7 +24,7 @@ Resultate aller Olympischen Winterspiele von 1924 bis 2026. Regeln: siehe `CLAUD
 | 1992 | [[1992-albertville\|Albertville]] | Frankreich | stub |
 | 1994 | [[1994-lillehammer\|Lillehammer]] | Norwegen | stub |
 | 1998 | [[1998-nagano\|Nagano]] | Japan | stub |
-| 2002 | [[2002-salt-lake-city\|Salt Lake City]] | USA | stub |
+| 2002 | [[2002-salt-lake-city\|Salt Lake City]] | USA | entwurf |
 | 2006 | [[2006-turin\|Turin]] | Italien | entwurf |
 | 2010 | [[2010-vancouver\|Vancouver]] | Kanada | entwurf |
 | 2014 | [[2014-sotschi\|Sotschi]] | Russland | entwurf |

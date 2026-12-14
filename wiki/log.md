@@ -74,3 +74,13 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2508 Athleten, Hauptartikel 2563. Übernommen: Hauptartikel.
 - Rodeln Doppelsitzer: Quelle nennt «Men's doubles», deshalb Kategorie Männer (2010–2018 «Open»).
 - Konfiguration: Schreibweisen 2006 ergänzt; 2010–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Salt Lake City 2002
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2002 (Gewinnerliste per SHA-256 geprüft).
+  Extraktion angepasst: Bob-Zellen nennen die Nation mit Schlittennummer («Germany (GER-1)»), Wettbewerbsnamen tragen Fussnoten.
+- Prüfung bestanden: 234 Einträge, 78 Wettbewerbe, 24 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 80 / 76 / 78 = 234.
+- Nachträgliche Änderungen (Mühlegg, Lazutina, Danilova, Baxter; doppeltes Gold Paarlauf und Verfolgung Männer)
+  sind in beiden Quellen nachgeführt; keine Korrekturdatei nötig.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2399 Athleten / 77 Nationen, Hauptartikel 2409 / 78. Übernommen: Hauptartikel.
+- Konfiguration: Skispringen ohne Geschlechtsangabe → Männer; Schreibweisen 2002 ergänzt.
+  2006–2026 danach neu importiert, Daten byte-genau unverändert.

@@ -26,6 +26,8 @@ SPIELE = {
                            "quellen": {"": "https://en.wikipedia.org/wiki/Biathlon_at_the_2010_Winter_Olympics_%E2%80%93_Men%27s_relay"}}},
     2006: {"slug": "2006-turin", "ort": "Turin", "abruf": "2026-12-14",
            "wettbewerbe": 84},
+    2002: {"slug": "2002-salt-lake-city", "ort": "Salt Lake City", "abruf": "2026-12-14",
+           "wettbewerbe": 78},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -98,6 +100,8 @@ WETTBEWERB_SPORT = {
     ("Curling", "team"): "Turnier", ("Ice hockey", "team"): "Turnier",
     # Schreibweisen 2006
     ("Biathlon", "individual"): "Einzel",
+    # Schreibweisen 2002
+    ("Curling", "Men's"): "Turnier", ("Curling", "Women's"): "Turnier",
 }
 WETTBEWERB = {
     "Downhill": "Abfahrt", "Super-G": "Super-G", "Giant slalom": "Riesenslalom",
@@ -154,6 +158,10 @@ WETTBEWERB = {
     "team large hill": "Grossschanze Team",
     # Schreibweisen 2006
     "individual Gundersen": "Einzel Gundersen",
+    # Schreibweisen 2002
+    "2 × 10 kilometre pursuit": "2 × 10 km Verfolgung", "2 × 5 kilometre pursuit": "2 × 5 km Verfolgung",
+    "30 kilometre freestyle mass start": "30 km Freistil Massenstart",
+    "15 kilometre freestyle mass start": "15 km Freistil Massenstart",
 }
 
 MEDAILLE = {"Gold": "Gold", "Silver": "Silber", "Bronze": "Bronze"}
@@ -180,6 +188,8 @@ def geschlecht(sport, abschnitt, event):
         return "Mixed"
     if sport == "Nordic combined":
         return "Männer"  # olympisch bisher nur Männerwettbewerbe
+    if sport == "Ski jumping":
+        return "Männer"  # ohne Angabe: vor 2014 gab es nur Männerwettbewerbe (z. B. 2002)
     raise ValueError(f"Kategorie unklar: {sport} / {event}")
 
 
