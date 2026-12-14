@@ -14,6 +14,8 @@
 | `wikipedia-2010-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2010_Winter_Olympics_medal_table | 2026-12-14 | Stand nach Neuverteilung Biathlon vom 19.9.2025. Totale 86 / 87 / 85 = 258. |
 | `wikipedia-2010-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2010_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`b9a6c3b2…`); Platzhalter «shared silver» im Bronze-Feld (Biathlon Einzel Männer) weggelassen. **Veraltet** bei der Biathlon-Staffel Männer (RUS Bronze). |
 | `wikipedia-2010-biathlon-staffel-maenner-2026-12-14.csv` | https://en.wikipedia.org/wiki/Biathlon_at_the_2010_Winter_Olympics_%E2%80%93_Men%27s_relay | 2026-12-14 | Von Hand aus der Rangliste übertragen (Rang 3 Schweden nach Disqualifikation Russlands). Ersetzt beim Import die Staffel der Gewinnerliste. |
+| `wikipedia-2006-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2006_Winter_Olympics_medal_table | 2026-12-14 | Stand nach Disqualifikation Pyleva (Biathlon Einzel Frauen). Totale 84 / 84 / 84 = 252. |
+| `wikipedia-2006-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2006_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`934cb18e…`); bereits auf dem Stand des Medaillenspiegels. |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -22,3 +24,4 @@ Eckdaten (Daten, Teilnehmer, Rekorde) stammen aus dem Einleitungstext der Medail
 Eckdaten 2018 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2018_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 2014 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2014_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 2010 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2010_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 2006 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2006_Winter_Olympics (nicht als Datei gespeichert).

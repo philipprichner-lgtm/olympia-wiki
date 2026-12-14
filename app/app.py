@@ -342,5 +342,5 @@ with tab6:
             with st.expander("Als Tabelle"):
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
-            st.caption("RUS (2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
+            st.caption("RUS (bis 2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
                        "zusammengezählt. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

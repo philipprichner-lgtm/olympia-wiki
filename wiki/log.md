@@ -65,3 +65,12 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2632 Athleten, Hauptartikel 2619. Übernommen: Hauptartikel.
 - Konfiguration: Schreibweisen 2010 (Distanzen im Namen) auf dieselben deutschen Namen wie in den anderen Jahren abgebildet.
   2014–2026 danach neu importiert: Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Turin 2006
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2006 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 252 Einträge, 84 Wettbewerbe, 26 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 84 / 84 / 84 = 252.
+- Nachträgliche Änderungen: nur Disqualifikation Pyleva (Biathlon Einzel Frauen, während der Spiele), in beiden Quellen nachgeführt.
+  IOC-Nachtests (gemeldet Dezember 2017) ohne positive Fälle; österreichischer Dopingskandal ohne Medaillenänderung.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2508 Athleten, Hauptartikel 2563. Übernommen: Hauptartikel.
+- Rodeln Doppelsitzer: Quelle nennt «Men's doubles», deshalb Kategorie Männer (2010–2018 «Open»).
+- Konfiguration: Schreibweisen 2006 ergänzt; 2010–2026 danach neu importiert, Daten byte-genau unverändert.

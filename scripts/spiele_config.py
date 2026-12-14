@@ -24,6 +24,8 @@ SPIELE = {
            # (Neuverteilung an SWE am 19.9.2025)
            "korrekturen": {"datei": "wikipedia-2010-biathlon-staffel-maenner-2026-12-14.csv",
                            "quellen": {"": "https://en.wikipedia.org/wiki/Biathlon_at_the_2010_Winter_Olympics_%E2%80%93_Men%27s_relay"}}},
+    2006: {"slug": "2006-turin", "ort": "Turin", "abruf": "2026-12-14",
+           "wettbewerbe": 84},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -94,6 +96,8 @@ WETTBEWERB_SPORT = {
     ("Biathlon", "20 km individual"): "Einzel", ("Biathlon", "15 km individual"): "Einzel",
     ("Biathlon", "4 × 7.5 km relay"): "Staffel", ("Biathlon", "4 × 6 km relay"): "Staffel",
     ("Curling", "team"): "Turnier", ("Ice hockey", "team"): "Turnier",
+    # Schreibweisen 2006
+    ("Biathlon", "individual"): "Einzel",
 }
 WETTBEWERB = {
     "Downhill": "Abfahrt", "Super-G": "Super-G", "Giant slalom": "Riesenslalom",
@@ -148,6 +152,8 @@ WETTBEWERB = {
     "Team large hill/4 × 5 km": "Team Grossschanze / 4 × 5 km",
     "individual normal hill": "Normalschanze Einzel", "individual large hill": "Grossschanze Einzel",
     "team large hill": "Grossschanze Team",
+    # Schreibweisen 2006
+    "individual Gundersen": "Einzel Gundersen",
 }
 
 MEDAILLE = {"Gold": "Gold", "Silver": "Silber", "Bronze": "Bronze"}
