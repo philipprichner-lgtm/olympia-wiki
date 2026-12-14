@@ -22,6 +22,8 @@
 | `wikipedia-1998-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1998_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`96c653f8…`). Im Zweierbob steht die Bronze-Zeile zwischen den beiden Gold-Zeilen (Reihenfolge der Quelltabelle). |
 | `wikipedia-1994-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1994_Winter_Olympics_medal_table | 2026-12-14 | Keine Gleichstände, keine aberkannten Medaillen. Totale 61 / 61 / 61 = 183. |
 | `wikipedia-1994-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1994_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`e45de7c2…`). |
+| `wikipedia-1992-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1992_Winter_Olympics_medal_table | 2026-12-14 | Gleichstand Riesenslalom Frauen (2× Silber, keine Bronze). Totale 57 / 58 / 56 = 171. |
+| `wikipedia-1992-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1992_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`d6681af6…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -34,3 +36,4 @@ Eckdaten 2006 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2006
 Eckdaten 2002 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2002_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1998 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1998_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1994 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1994_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1992 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1992_Winter_Olympics (nicht als Datei gespeichert).

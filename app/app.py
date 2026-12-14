@@ -26,14 +26,14 @@ SERIEN = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a
 PLUS, MINUS = "#257de0", "#ec4647"  # divergierend: Zunahme blau, Abnahme rot
 PLOT_CFG = {"displayModeBar": False}
 
-# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026 umfasst zwei Länder und fehlt deshalb)
+# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026, EUN 1992 und TCH umfassen mehrere heutige Länder und fehlen deshalb)
 ISO3 = {
     "NOR": "NOR", "USA": "USA", "NED": "NLD", "ITA": "ITA", "GER": "DEU", "FRA": "FRA",
     "SWE": "SWE", "SUI": "CHE", "AUT": "AUT", "JPN": "JPN", "CAN": "CAN", "CHN": "CHN",
     "KOR": "KOR", "AUS": "AUS", "GBR": "GBR", "CZE": "CZE", "SLO": "SVN", "ESP": "ESP",
     "BRA": "BRA", "KAZ": "KAZ", "POL": "POL", "NZL": "NZL", "FIN": "FIN", "LAT": "LVA",
     "DEN": "DNK", "EST": "EST", "GEO": "GEO", "BUL": "BGR", "BEL": "BEL", "HUN": "HUN",
-    "SVK": "SVK", "BLR": "BLR", "UKR": "UKR", "LIE": "LIE", "UZB": "UZB", "RUS": "RUS", "CRO": "HRV",
+    "SVK": "SVK", "BLR": "BLR", "UKR": "UKR", "LIE": "LIE", "UZB": "UZB", "LUX": "LUX", "PRK": "PRK", "RUS": "RUS", "CRO": "HRV",
     "ROC": "RUS",  # 2022: Russisches Olympisches Komitee
     "OAR": "RUS",  # 2018: Olympic Athletes from Russia
 }
@@ -342,5 +342,5 @@ with tab6:
             with st.expander("Als Tabelle"):
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
-            st.caption("RUS (bis 2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
+            st.caption("EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
                        "zusammengezählt. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

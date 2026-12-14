@@ -100,3 +100,12 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1737 Athleten, Hauptartikel 1738. Übernommen: Hauptartikel.
 - Konfiguration: Nation Usbekistan (UZB) ergänzt, auch in der App-Weltkarte; Schreibweisen 1994 ergänzt.
   1998–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Albertville 1992
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1992 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 171 Einträge, 57 Wettbewerbe, 20 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 57 / 58 / 56 = 171.
+- Gleichstand Riesenslalom Frauen (Wachter / Roffe): 2× Silber, keine Bronze. Keine nachträglichen Medaillenänderungen.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1801 Athleten, Hauptartikel 1802. Übernommen: Hauptartikel.
+- Historische Nationen EUN (Vereintes Team) und TCH (Tschechoslowakei) neu, getrennt geführt; nicht auf der Weltkarte.
+  Dazu Luxemburg (LUX) und Nordkorea (PRK), auch in der App-Weltkarte.
+  1994–2026 danach neu importiert, Daten byte-genau unverändert.
