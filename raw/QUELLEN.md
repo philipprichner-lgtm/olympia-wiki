@@ -18,6 +18,8 @@
 | `wikipedia-2006-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2006_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`934cb18e…`); bereits auf dem Stand des Medaillenspiegels. |
 | `wikipedia-2002-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2002_Winter_Olympics_medal_table | 2026-12-14 | Stand nach allen Dopingfällen (Mühlegg, Lazutina, Danilova, Baxter) und den zwei doppelten Goldmedaillen. Totale 80 / 76 / 78 = 234. |
 | `wikipedia-2002-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2002_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`28c27193…`); Bob-Schlitten («Germany (GER-1)») auf die Nation gekürzt, Fussnoten in Wettbewerbsnamen entfernt. Bereits auf dem Stand des Medaillenspiegels. |
+| `wikipedia-1998-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1998_Winter_Olympics_medal_table | 2026-12-14 | Keine aberkannten Medaillen; drei Gleichstände. Totale 69 / 68 / 68 = 205. |
+| `wikipedia-1998-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1998_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`96c653f8…`). Im Zweierbob steht die Bronze-Zeile zwischen den beiden Gold-Zeilen (Reihenfolge der Quelltabelle). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -28,3 +30,4 @@ Eckdaten 2014 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2014
 Eckdaten 2010 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2010_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 2006 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2006_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 2002 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2002_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1998 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1998_Winter_Olympics (nicht als Datei gespeichert).

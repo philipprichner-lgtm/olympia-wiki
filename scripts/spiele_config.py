@@ -28,6 +28,8 @@ SPIELE = {
            "wettbewerbe": 84},
     2002: {"slug": "2002-salt-lake-city", "ort": "Salt Lake City", "abruf": "2026-12-14",
            "wettbewerbe": 78},
+    1998: {"slug": "1998-nagano", "ort": "Nagano", "abruf": "2026-12-14",
+           "wettbewerbe": 68},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -102,6 +104,10 @@ WETTBEWERB_SPORT = {
     ("Biathlon", "individual"): "Einzel",
     # Schreibweisen 2002
     ("Curling", "Men's"): "Turnier", ("Curling", "Women's"): "Turnier",
+    # Schreibweisen 1998 (Biathlon nur mit Distanz)
+    ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
+    ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",
+    ("Biathlon", "4 × 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
 }
 WETTBEWERB = {
     "Downhill": "Abfahrt", "Super-G": "Super-G", "Giant slalom": "Riesenslalom",
@@ -162,6 +168,16 @@ WETTBEWERB = {
     "2 × 10 kilometre pursuit": "2 × 10 km Verfolgung", "2 × 5 kilometre pursuit": "2 × 5 km Verfolgung",
     "30 kilometre freestyle mass start": "30 km Freistil Massenstart",
     "15 kilometre freestyle mass start": "15 km Freistil Massenstart",
+    # Schreibweisen 1998
+    "5 km classical": "5 km klassisch", "10 km classical": "10 km klassisch",
+    "15 km classical": "15 km klassisch", "30 km classical": "30 km klassisch",
+    "30 km freestyle": "30 km Freistil", "50 km freestyle": "50 km Freistil",
+    "15 km freestyle pursuit": "15 km Freistil Verfolgung",
+    "Combined 5 km + 10 km pursuit": "Verfolgung 5 km + 10 km",
+    "4 × 10 km relay": "Staffel 4 × 10 km", "4 × 5 km relay": "Staffel 4 × 5 km",
+    "Individual, normal hill": "Normalschanze Einzel", "Individual, large hill": "Grossschanze Einzel",
+    "1,000 m": "1000 m", "1,500 m": "1500 m", "3,000 m": "3000 m", "5,000 m": "5000 m",
+    "10,000 m": "10 000 m", "5,000 m relay": "Staffel 5000 m", "3,000 m relay": "Staffel 3000 m",
 }
 
 MEDAILLE = {"Gold": "Gold", "Silver": "Silber", "Bronze": "Bronze"}

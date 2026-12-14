@@ -84,3 +84,11 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2399 Athleten / 77 Nationen, Hauptartikel 2409 / 78. Übernommen: Hauptartikel.
 - Konfiguration: Skispringen ohne Geschlechtsangabe → Männer; Schreibweisen 2002 ergänzt.
   2006–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-14 – Ingest Nagano 1998
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1998 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 205 Einträge, 68 Wettbewerbe, 24 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 69 / 68 / 68 = 205.
+- Keine nachträglichen Medaillenänderungen (Rebagliati: Disqualifikation aufgehoben).
+- **Abweichende Eckdaten:** Hauptartikel 2180 Athleten, IOC-Website laut Medaillenspiegel-Artikel 2176. Übernommen: 2180.
+- Konfiguration: Schreibweisen 1998 ergänzt (Biathlon nur mit Distanz, Tausendertrennzeichen im Eisschnelllauf).
+  2002–2026 danach neu importiert, Daten byte-genau unverändert.
