@@ -1,0 +1,346 @@
+"""Olympia-Wiki – grafische Auswertung der Winterspiele-Resultate.
+
+Start (im Ordner olympia-wiki):  python -m streamlit run app/app.py
+Liest nur data/<jahr>_medaillen.csv und wiki/spiele/*.md – schreibt nichts.
+"""
+import re
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+WIKI = ROOT / "wiki" / "spiele"
+
+MEDAILLEN = ["Gold", "Silber", "Bronze"]
+# Geprüft mit dem Palette-Validator (Farbsehschwäche-Abstände ok); Kontrast < 3:1 bei Gold
+# wird durch Legende, Hover und Tabellenansicht aufgefangen.
+FARBEN = {"Gold": "#c99700", "Silber": "#6b93d0", "Bronze": "#a3532a"}
+SEQ_BLAU = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+TEXT_2 = "#666666"
+# Kategoriale Reihenfolge (validierte Standardpalette, helles Design), max. 8 Linien
+SERIEN = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+PLUS, MINUS = "#257de0", "#ec4647"  # divergierend: Zunahme blau, Abnahme rot
+PLOT_CFG = {"displayModeBar": False}
+
+# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026 umfasst zwei Länder und fehlt deshalb)
+ISO3 = {
+    "NOR": "NOR", "USA": "USA", "NED": "NLD", "ITA": "ITA", "GER": "DEU", "FRA": "FRA",
+    "SWE": "SWE", "SUI": "CHE", "AUT": "AUT", "JPN": "JPN", "CAN": "CAN", "CHN": "CHN",
+    "KOR": "KOR", "AUS": "AUS", "GBR": "GBR", "CZE": "CZE", "SLO": "SVN", "ESP": "ESP",
+    "BRA": "BRA", "KAZ": "KAZ", "POL": "POL", "NZL": "NZL", "FIN": "FIN", "LAT": "LVA",
+    "DEN": "DNK", "EST": "EST", "GEO": "GEO", "BUL": "BGR", "BEL": "BEL", "HUN": "HUN",
+    "SVK": "SVK", "BLR": "BLR", "UKR": "UKR", "LIE": "LIE", "RUS": "RUS", "CRO": "HRV",
+    "ROC": "RUS",  # 2022: Russisches Olympisches Komitee
+    "OAR": "RUS",  # 2018: Olympic Athletes from Russia
+}
+
+st.set_page_config(page_title="Olympia-Wiki", page_icon="⛷️", layout="wide")
+
+
+# ---------------------------------------------------------------- Daten
+@st.cache_data(ttl=30)  # neue Jahrgänge in data/ erscheinen ohne Neustart
+def jahre():
+    return sorted((int(p.name[:4]) for p in DATA.glob("*_medaillen.csv")), reverse=True)
+
+
+@st.cache_data(ttl=30)
+def lade(jahr):
+    df = pd.read_csv(DATA / f"{jahr}_medaillen.csv", dtype=str)
+    df["medaille"] = pd.Categorical(df["medaille"], MEDAILLEN, ordered=True)
+    return df
+
+
+@st.cache_data
+def ueberblick(spiele_slug):
+    p = WIKI / f"{spiele_slug}.md"
+    if not p.exists():
+        return None
+    text = p.read_text(encoding="utf-8")
+    m = re.search(r"## Überblick\n(.*?)\n## ", text, re.S)
+    if not m:
+        return None
+    return re.sub(r"\[\[[^\]|]*\\?\|([^\]]*)\]\]", r"\1", m.group(1)).strip()
+
+
+def spiegel(df):
+    t = (df.groupby(["nation_ioc", "nation", "medaille"], observed=False).size()
+         .unstack("medaille", fill_value=0).reindex(columns=MEDAILLEN, fill_value=0)
+         .reset_index())
+    t["Total"] = t[MEDAILLEN].sum(axis=1)
+    t = t[t["Total"] > 0]
+    t = t.sort_values(["Gold", "Silber", "Bronze", "nation_ioc"],
+                      ascending=[False, False, False, True]).reset_index(drop=True)
+    # Rang nach IOC-Regel (Gleichstand = gleicher Rang); AIN ohne Rang
+    rang, letzter, n = [], None, 0
+    for _, r in t.iterrows():
+        if r["nation_ioc"] == "AIN":
+            rang.append("–")
+            continue
+        n += 1
+        key = (r["Gold"], r["Silber"], r["Bronze"])
+        if key != letzter:
+            aktuell, letzter = n, key
+        rang.append(str(aktuell))
+    t.insert(0, "Rang", rang)
+    return t
+
+
+def gestapelt(t, label_col, hoehe_pro_zeile=26):
+    """Horizontal gestapelte Balken Gold/Silber/Bronze, grösster Wert oben."""
+    t = t.iloc[::-1]
+    fig = go.Figure()
+    for m in MEDAILLEN:
+        fig.add_bar(
+            y=t[label_col], x=t[m], name=m, orientation="h",
+            marker=dict(color=FARBEN[m], line=dict(color="white", width=2)),
+            customdata=t[MEDAILLEN + ["Total"]].values,
+            hovertemplate="<b>%{y}</b><br>Gold %{customdata[0]} · Silber %{customdata[1]} · "
+                          "Bronze %{customdata[2]}<br>Total %{customdata[3]}<extra></extra>",
+        )
+    fig.add_scatter(  # Totalwert als Direktlabel am Balkenende
+        y=t[label_col], x=t["Total"], mode="text", text=t["Total"], textposition="middle right",
+        textfont=dict(color=TEXT_2, size=12), showlegend=False, hoverinfo="skip")
+    fig.update_layout(
+        barmode="stack", bargap=0.35, height=max(260, hoehe_pro_zeile * len(t) + 90),
+        margin=dict(l=10, r=40, t=30, b=10), plot_bgcolor="white",
+        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, title=None, traceorder="normal"),
+        xaxis=dict(showgrid=True, gridcolor="#eeeeee", zeroline=False, title=None),
+        yaxis=dict(title=None, tickfont=dict(size=13)), hoverlabel=dict(bgcolor="white"),
+    )
+    return fig
+
+
+# ---------------------------------------------------------------- Seitenkopf + Filter
+alle_jahre = jahre()
+if not alle_jahre:
+    st.error("Keine Daten gefunden: data/<jahr>_medaillen.csv fehlt.")
+    st.stop()
+
+with st.sidebar:
+    st.header("Filter")
+    jahr = st.selectbox("Winterspiele", alle_jahre)
+    df_jahr = lade(jahr)
+    sportarten = st.multiselect("Sportart", sorted(df_jahr["sportart"].unique()),
+                                placeholder="alle")
+    kategorien = [k for k in ["Männer", "Frauen", "Mixed", "Open"] if k in set(df_jahr["geschlecht"])]
+    geschlechter = st.multiselect("Kategorie", kategorien, placeholder="alle")
+    st.caption("Quelle: Wikipedia (abgerufen 2026-12-14), geprüft gegen den Medaillenspiegel. "
+               "Details: wiki/spiele und raw/QUELLEN.md")
+
+df = df_jahr
+if sportarten:
+    df = df[df["sportart"].isin(sportarten)]
+if geschlechter:
+    df = df[df["geschlecht"].isin(geschlechter)]
+
+slug = df_jahr["spiele"].iloc[0]
+ort = slug.split("-", 1)[1].replace("-", " ").title()
+st.title(f"Olympische Winterspiele {jahr} · {ort}")
+if sportarten or geschlechter:
+    st.caption("Gefiltert: " + ", ".join(sportarten + geschlechter))
+
+t = spiegel(df)
+wettbewerbe = df.groupby(["sportart", "geschlecht", "wettbewerb"]).ngroups
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Wettbewerbe", wettbewerbe)
+k2.metric("Medaillen", len(df))
+k3.metric("Nationen mit Medaille", len(t))
+k4.metric("Beste Nation", t.iloc[0]["nation_ioc"] if len(t) else "–",
+          f"{t.iloc[0]['Gold']} Gold · {t.iloc[0]['Total']} Total" if len(t) else None,
+          delta_color="off", delta_arrow="off", help=t.iloc[0]["nation"] if len(t) else None)
+
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    ["🏅 Medaillenspiegel", "🌍 Weltkarte", "🎿 Sportarten", "👤 Athleten", "📋 Resultate",
+     "📈 Vergleich"])
+
+# ---------------------------------------------------------------- 1 Medaillenspiegel
+with tab1:
+    if len(t) == 0:
+        st.info("Keine Medaillen für diese Auswahl.")
+    else:
+        n = st.slider("Anzahl Nationen", 5, len(t), min(15, len(t))) if len(t) > 5 else len(t)
+        st.plotly_chart(gestapelt(t.head(n), "nation"), use_container_width=True, config=PLOT_CFG)
+        with st.expander("Als Tabelle"):
+            st.dataframe(t.rename(columns={"nation": "Nation", "nation_ioc": "IOC"}),
+                         hide_index=True, use_container_width=True)
+        if "AIN" in t["nation_ioc"].values:
+            st.caption("AIN (Individuelle Neutrale Athleten) wird vom IOC nicht offiziell gewertet.")
+    text = ueberblick(slug)
+    if text:
+        with st.expander("Überblick aus dem Wiki"):
+            st.markdown(text)
+
+# ---------------------------------------------------------------- 2 Weltkarte
+with tab2:
+    karte = t[t["nation_ioc"].isin(ISO3)].copy()
+    karte["iso3"] = karte["nation_ioc"].map(ISO3)
+    if len(karte) == 0:
+        st.info("Keine Medaillen für diese Auswahl.")
+    else:
+        fig = px.choropleth(
+            karte, locations="iso3", color="Total", color_continuous_scale=SEQ_BLAU,
+            hover_name="nation", hover_data={"iso3": False, "Gold": True, "Silber": True,
+                                             "Bronze": True, "Total": True},
+            projection="natural earth")
+        fig.update_traces(marker_line_color="white", marker_line_width=0.5)
+        fig.update_geos(showcountries=True, countrycolor="#dddddd", showland=True,
+                        landcolor="#f4f4f4", showframe=False, showcoastlines=False)
+        fig.update_layout(height=520, margin=dict(l=0, r=0, t=10, b=0),
+                          coloraxis_colorbar=dict(title="Medaillen"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        st.caption("Farbe = Anzahl Medaillen. Länder ohne Medaille sind grau.")
+
+# ---------------------------------------------------------------- 3 Sportarten
+with tab3:
+    st.subheader("Welche Nation holt in welcher Sportart Medaillen?")
+    mass = st.radio("Zählen", ["Alle Medaillen", "Nur Gold"], horizontal=True)
+    basis = df if mass == "Alle Medaillen" else df[df["medaille"] == "Gold"]
+    if len(basis) == 0:
+        st.info("Keine Medaillen für diese Auswahl.")
+    else:
+        hm = basis.pivot_table(index="nation", columns="sportart", values="medaille",
+                               aggfunc="size", fill_value=0)
+        hm = hm.loc[hm.sum(axis=1).sort_values(ascending=False).index]
+        hm = hm[hm.sum(axis=0).sort_values(ascending=False).index]
+        txt = hm.map(lambda v: str(v) if v else "")
+        fig = go.Figure(go.Heatmap(
+            z=hm.values, x=hm.columns, y=hm.index, text=txt.values, texttemplate="%{text}",
+            colorscale=[[0, "#ffffff"]] + [[(i + 1) / len(SEQ_BLAU), c] for i, c in enumerate(SEQ_BLAU)],
+            xgap=2, ygap=2, colorbar=dict(title="Anzahl"),
+            hovertemplate="<b>%{y}</b> · %{x}<br>%{z} Medaillen<extra></extra>"))
+        fig.update_layout(height=max(350, 24 * len(hm) + 140), plot_bgcolor="white",
+                          margin=dict(l=10, r=10, t=10, b=10),
+                          xaxis=dict(side="top", tickangle=-35), yaxis=dict(autorange="reversed"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+
+# ---------------------------------------------------------------- 4 Athleten
+with tab4:
+    st.subheader("Erfolgreichste Athletinnen und Athleten")
+    ath = df.assign(athlet=df["athleten"].str.split("; ")).explode("athlet")
+    nur_einzel = st.checkbox("Nur Einzelwettbewerbe zählen", value=False)
+    if nur_einzel:
+        ath = ath[~ath["athleten"].str.contains(";", regex=False)]
+    a = (ath.groupby(["athlet", "nation_ioc", "medaille"], observed=False).size()
+         .unstack("medaille", fill_value=0).reindex(columns=MEDAILLEN, fill_value=0).reset_index())
+    a["Total"] = a[MEDAILLEN].sum(axis=1)
+    a = a[a["Total"] > 0].sort_values(["Gold", "Silber", "Bronze", "athlet"],
+                                      ascending=[False, False, False, True])
+    if len(a) == 0:
+        st.info("Keine Medaillen für diese Auswahl.")
+    else:
+        a["label"] = a["athlet"] + " (" + a["nation_ioc"] + ")"
+        n = st.slider("Anzahl Personen", 5, min(40, len(a)), min(15, len(a))) if len(a) > 5 else len(a)
+        st.plotly_chart(gestapelt(a.head(n), "label"), use_container_width=True, config=PLOT_CFG)
+        st.caption("Teammedaillen zählen für jedes Teammitglied.")
+
+# ---------------------------------------------------------------- 5 Resultate
+with tab5:
+    c1, c2 = st.columns([1, 2])
+    nation = c1.selectbox("Nation", ["alle"] + sorted(df["nation"].unique()))
+    suche = c2.text_input("Suche (Athlet oder Wettbewerb)", placeholder="z. B. Odermatt, Abfahrt")
+    r = df if nation == "alle" else df[df["nation"] == nation]
+    if suche:
+        s = suche.lower()
+        r = r[r["athleten"].str.lower().str.contains(s, regex=False)
+              | r["wettbewerb"].str.lower().str.contains(s, regex=False)]
+    st.dataframe(
+        r[["sportart", "geschlecht", "wettbewerb", "medaille", "nation", "nation_ioc", "athleten"]]
+        .rename(columns={"sportart": "Sportart", "geschlecht": "Kategorie", "wettbewerb": "Wettbewerb",
+                         "medaille": "Medaille", "nation": "Nation", "nation_ioc": "IOC",
+                         "athleten": "Athleten"}),
+        hide_index=True, use_container_width=True)
+    st.caption(f"{len(r)} Einträge")
+
+# ---------------------------------------------------------------- 6 Vergleich über die Jahre
+with tab6:
+    if len(alle_jahre) < 2:
+        st.info("Für einen Vergleich braucht es mindestens zwei erfasste Spiele in data/.")
+    else:
+        jahre_auf = sorted(alle_jahre)
+        teile, ausgelassen = [], []
+        for j in jahre_auf:
+            d = lade(j)
+            if sportarten and not d["sportart"].isin(sportarten).any():
+                ausgelassen.append(j)  # Sportart wurde in diesem Jahr nicht ausgetragen
+                continue
+            if sportarten:
+                d = d[d["sportart"].isin(sportarten)]
+            if geschlechter:
+                d = d[d["geschlecht"].isin(geschlechter)]
+            s = spiegel(d)
+            s["jahr"] = str(j)
+            teile.append(s)
+        if ausgelassen:
+            st.caption("Nicht ausgetragen und daher weggelassen: " + ", ".join(map(str, ausgelassen)))
+        if len(teile) < 2:
+            st.info("Für diese Auswahl gibt es weniger als zwei vergleichbare Spiele.")
+        else:
+            lang = pd.concat(teile, ignore_index=True)
+            jahre_v = [t_["jahr"].iloc[0] for t_ in teile]
+            c1, c2 = st.columns([1, 3])
+            mass = c1.radio("Kennzahl", ["Total", "Gold"], horizontal=True, key="vgl_mass")
+            gesamt = lang.groupby("nation")[mass].sum().sort_values(ascending=False)
+            vorschlag = [n for n in ["Schweiz", "Norwegen", "Deutschland", "Österreich", "USA"]
+                         if n in gesamt.index] or list(gesamt.index[:5])
+            wahl = c2.multiselect("Nationen (max. 8)", list(gesamt.index), default=vorschlag,
+                                  max_selections=8, key="vgl_nationen")
+
+            # --- Verlauf pro Nation: Farbe folgt der Nation (feste Reihenfolge der Auswahl)
+            if wahl:
+                fig = go.Figure()
+                for i, n in enumerate(wahl):
+                    reihe = (lang[lang["nation"] == n].set_index("jahr")[mass]
+                             .reindex(jahre_v, fill_value=0))
+                    fig.add_scatter(
+                        x=jahre_v, y=reihe.values, name=n, mode="lines+markers+text",
+                        line=dict(color=SERIEN[i], width=2),
+                        marker=dict(size=9, color=SERIEN[i], line=dict(color="white", width=2)),
+                        text=[""] * (len(reihe) - 1) + [f"  {n}"], textposition="middle right",
+                        textfont=dict(color=TEXT_2, size=12), cliponaxis=False,
+                        hovertemplate=f"<b>{n}</b> %{{x}}: %{{y}} {mass}<extra></extra>")
+                fig.update_layout(
+                    height=460, margin=dict(l=10, r=10, t=70, b=10), plot_bgcolor="white",
+                    hovermode="closest",
+                    legend=dict(orientation="h", yanchor="bottom", y=1.04, x=0),
+                    xaxis=dict(type="category", title=None,
+                               range=[-0.3, len(jahre_v) - 1 + 0.9]),
+                    yaxis=dict(title="Medaillen" if mass == "Total" else "Goldmedaillen",
+                               gridcolor="#eeeeee", zeroline=False, rangemode="tozero"))
+                st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+
+            # --- Veränderung zwischen den letzten beiden Spielen (alle Nationen)
+            a_, b_ = jahre_v[-2], jahre_v[-1]
+            breit = (lang.pivot_table(index="nation", columns="jahr", values=mass, aggfunc="sum")
+                     .reindex(columns=[a_, b_]).fillna(0).astype(int))
+            breit["Veränderung"] = breit[b_] - breit[a_]
+            breit = breit.sort_values(["Veränderung", b_], ascending=[True, True])
+            st.subheader(f"Veränderung {a_} → {b_} ({'Medaillen' if mass == 'Total' else 'Gold'})")
+            ver = breit[breit["Veränderung"] != 0]
+            if len(ver):
+                fig = go.Figure(go.Bar(
+                    y=ver.index, x=ver["Veränderung"], orientation="h",
+                    marker=dict(color=[PLUS if v > 0 else MINUS for v in ver["Veränderung"]],
+                                line=dict(color="white", width=2)),
+                    text=[f"{v:+d}" for v in ver["Veränderung"]], textposition="outside",
+                    textfont=dict(color=TEXT_2), cliponaxis=False,
+                    customdata=ver[[a_, b_]].values,
+                    hovertemplate="<b>%{y}</b><br>" + a_ + ": %{customdata[0]} → " + b_ +
+                                  ": %{customdata[1]}<br>Veränderung %{x:+d}<extra></extra>"))
+                fig.update_layout(
+                    height=max(300, 24 * len(ver) + 80), margin=dict(l=10, r=40, t=10, b=10),
+                    plot_bgcolor="white", bargap=0.35, showlegend=False,
+                    xaxis=dict(gridcolor="#eeeeee", zeroline=True, zerolinecolor="#999999",
+                               title=None),
+                    yaxis=dict(title=None))
+                st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+                st.caption("Blau = mehr als zuvor, Rot = weniger. Nationen ohne Veränderung "
+                           "sind nur in der Tabelle.")
+            with st.expander("Als Tabelle"):
+                st.dataframe(breit.sort_values("Veränderung", ascending=False),
+                             use_container_width=True)
+            st.caption("RUS (2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
+                       "zusammengezählt. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

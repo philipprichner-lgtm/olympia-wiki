@@ -1,0 +1,67 @@
+# Änderungsprotokoll
+
+## 2026-12-14
+- Grundgerüst angelegt: Ordner, Regeln (`CLAUDE.md`), Vorlagen, Index, Stubs für alle 25 Winterspiele.
+- Noch keine Resultate erfasst – alle Seiten `status: stub`.
+
+## 2026-12-14 – Ingest Milano Cortina 2026
+- Quellen nach `raw/` (siehe `raw/QUELLEN.md`): Wikipedia-Medaillenspiegel und Medaillengewinner-Liste.
+- `scripts/import_2026.py` → `data/2026_medaillen.csv` (349 Einträge, 116 Wettbewerbe) und
+  `data/2026_medaillenspiegel.csv` (30 Einträge inkl. AIN).
+- Prüfung bestanden: Medaillen pro Nation aus der Gewinnerliste = Medaillenspiegel; Totale 116 / 118 / 115 = 349.
+- `scripts/build_2026.py` → `wiki/spiele/2026-milano-cortina.md`, Status `entwurf`.
+- Offen: Ränge ab Platz 4, Zeiten und Punkte; Nationen- und Sportartseiten (Links ins Leere);
+  Abgleich mit offiziellen IOC-Resultaten (dann Status `geprueft`).
+
+## 2026-12-14 – App-Prototyp
+- `app/app.py` (Streamlit + Plotly): Medaillenspiegel, Weltkarte, Heatmap Sportarten, Athleten, Resultate-Suche.
+- Liest nur `data/*_medaillen.csv`; Start mit `app/start-app.bat`. Geprüft im Browser mit den Daten 2026.
+
+## 2026-12-14 – Ingest Peking 2022
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2022 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 328 Einträge, 109 Wettbewerbe, Medaillen pro Nation = Medaillenspiegel; Totale 109 / 109 / 110 = 328.
+- Nachträgliche Änderung berücksichtigt: Eiskunstlauf-Teamwettbewerb, Neuverteilung durch die ISU am 2024-01-30 (USA Gold, JPN Silber, ROC Bronze).
+- **Widerspruch zwischen Quellen:** Der Artikel zum Medaillenspiegel nennt 31.1.–20.2.2022 und 2871 Athleten,
+  der Hauptartikel nennt Eröffnung 4.2., Schluss 20.2. und 2880 Athleten. Übernommen: Hauptartikel, beide auf der Seite genannt.
+- Skripte verallgemeinert: `import_spiele.py` / `build_spiele.py` + `spiele_config.py` + `scripts/texte/`.
+  2026 neu erzeugt: Daten identisch, Seite bis auf die Quellenzeile identisch. Alte Skripte `*_2026.py` entfernt.
+- App: neue Länder (HUN, SVK, BLR, UKR, ROC→RUS auf der Karte), Kategorie «Open».
+
+## 2026-12-14 – App: Vergleich über die Jahre
+- Neuer Tab «Vergleich»: Verlauf pro Nation (max. 8, Total oder Gold) und Veränderung zwischen den letzten beiden Spielen.
+- Respektiert die Filter Sportart/Kategorie; Jahre, in denen eine Sportart fehlt, werden ausgelassen. ROC und AIN werden nicht zusammengezählt.
+- Im Browser geprüft mit 2022/2026 (z. B. Schweiz 15 → 23, Italien +13).
+
+## 2026-12-14 – Ingest Pyeongchang 2018
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2018 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 307 Einträge, 102 Wettbewerbe, 30 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 103 / 102 / 102 = 307.
+- Nachträgliche Änderung berücksichtigt: Curling Mixed Doubles, Bronze am 2018-02-22 von OAR an NOR.
+- **Widerspruch zwischen Quellen:** Der Artikel zum Medaillenspiegel nennt 2833 Athleten aus 92 Nationen,
+  der Hauptartikel (Infobox) 2899 Athleten aus 93 Nationen. Übernommen: Hauptartikel, beide auf der Seite genannt.
+- Einordnung: Rodeln «Doubles» als Kategorie «Open» geführt (wie 2022), auf der Seite vermerkt.
+- Konfiguration: neue Nationen OAR und LIE, Schreibweisen 2018 (z. B. «Ladies' singles», «Pairs skating»).
+- App: OAR→RUS und LIE auf der Karte.
+
+## 2026-12-14 – Ingest Sotschi 2014
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2014 (Gewinnerliste per SHA-256 geprüft),
+  dazu die Biathlon-Staffeln aus den Einzelartikeln.
+- **Widerspruch zwischen Quellen:** Die Gewinnerliste zeigt die Biathlon-Staffeln im alten Stand (Männer: RUS Gold;
+  Frauen: Silber leer, NOR Bronze). Medaillenspiegel und Einzelartikel zeigen die Neuverteilungen vom 2022-05-19
+  (Frauen: NOR Silber, CZE Bronze) und 2025-09-19 (Männer: GER, AUT, NOR). Übernommen: offizieller Stand.
+  Neu in `import_spiele.py`: Korrekturdatei ersetzt ganze Wettbewerbe (Eintrag `korrekturen` in `spiele_config.py`).
+- Prüfung bestanden: 295 Einträge, 98 Wettbewerbe, 26 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 99 / 97 / 99 = 295.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2873 Athleten, Hauptartikel 2865. Übernommen: Hauptartikel.
+- Import: Paare «A / B» im Eiskunstlauf-Teamwettbewerb werden als Einzelnamen geführt; Übersetzungen ohne Gross-/Kleinschreibung.
+  2018, 2022, 2026 danach neu importiert: Daten byte-genau unverändert.
+- App: RUS und CRO auf der Karte.
+
+## 2026-12-14 – Ingest Vancouver 2010
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 2010 (Gewinnerliste per SHA-256 geprüft),
+  dazu die Biathlon-Staffel der Männer aus dem Einzelartikel.
+- **Widerspruch zwischen Quellen:** Die Gewinnerliste zeigt in der Biathlon-Staffel der Männer noch RUS Bronze;
+  Medaillenspiegel und Einzelartikel zeigen die Neuverteilung an SWE (IOC, 2025-09-19). Übernommen: offizieller Stand.
+  Der Massenstart (Fourcade, Hurajt, Sumann) war in der Liste bereits nachgeführt.
+- Prüfung bestanden: 258 Einträge, 86 Wettbewerbe, 26 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 86 / 87 / 85 = 258.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 2632 Athleten, Hauptartikel 2619. Übernommen: Hauptartikel.
+- Konfiguration: Schreibweisen 2010 (Distanzen im Namen) auf dieselben deutschen Namen wie in den anderen Jahren abgebildet.
+  2014–2026 danach neu importiert: Daten byte-genau unverändert.

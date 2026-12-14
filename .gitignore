@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Obsidian (persönliche Arbeitsumgebung)
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# Claude Code lokale Einstellungen
+.claude/settings.local.json
+
+# Streamlit-Geheimnisse
+.streamlit/secrets.toml
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini

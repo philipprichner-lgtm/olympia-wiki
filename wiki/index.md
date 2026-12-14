@@ -1,0 +1,42 @@
+# Olympia-Wiki – Olympische Winterspiele
+
+Resultate aller Olympischen Winterspiele von 1924 bis 2026. Regeln: siehe `CLAUDE.md`. Änderungen: [[log]].
+
+## Spiele
+
+| Jahr | Ort | Land | Status |
+|-----:|-----|------|--------|
+| 1924 | [[1924-chamonix\|Chamonix]] | Frankreich | stub |
+| 1928 | [[1928-st-moritz\|St. Moritz]] | Schweiz | stub |
+| 1932 | [[1932-lake-placid\|Lake Placid]] | USA | stub |
+| 1936 | [[1936-garmisch-partenkirchen\|Garmisch-Partenkirchen]] | Deutschland | stub |
+| 1948 | [[1948-st-moritz\|St. Moritz]] | Schweiz | stub |
+| 1952 | [[1952-oslo\|Oslo]] | Norwegen | stub |
+| 1956 | [[1956-cortina-dampezzo\|Cortina d’Ampezzo]] | Italien | stub |
+| 1960 | [[1960-squaw-valley\|Squaw Valley]] | USA | stub |
+| 1964 | [[1964-innsbruck\|Innsbruck]] | Österreich | stub |
+| 1968 | [[1968-grenoble\|Grenoble]] | Frankreich | stub |
+| 1972 | [[1972-sapporo\|Sapporo]] | Japan | stub |
+| 1976 | [[1976-innsbruck\|Innsbruck]] | Österreich | stub |
+| 1980 | [[1980-lake-placid\|Lake Placid]] | USA | stub |
+| 1984 | [[1984-sarajevo\|Sarajevo]] | Jugoslawien | stub |
+| 1988 | [[1988-calgary\|Calgary]] | Kanada | stub |
+| 1992 | [[1992-albertville\|Albertville]] | Frankreich | stub |
+| 1994 | [[1994-lillehammer\|Lillehammer]] | Norwegen | stub |
+| 1998 | [[1998-nagano\|Nagano]] | Japan | stub |
+| 2002 | [[2002-salt-lake-city\|Salt Lake City]] | USA | stub |
+| 2006 | [[2006-turin\|Turin]] | Italien | stub |
+| 2010 | [[2010-vancouver\|Vancouver]] | Kanada | entwurf |
+| 2014 | [[2014-sotschi\|Sotschi]] | Russland | entwurf |
+| 2018 | [[2018-pyeongchang\|Pyeongchang]] | Südkorea | entwurf |
+| 2022 | [[2022-peking\|Peking]] | China | entwurf |
+| 2026 | [[2026-milano-cortina\|Milano Cortina]] | Italien | entwurf |
+
+## Sportarten
+_Noch keine Seiten._
+
+## Nationen
+_Noch keine Seiten._
+
+## Athleten
+_Noch keine Seiten._

@@ -1,0 +1,24 @@
+# Quellenverzeichnis raw/
+
+| Datei | Quelle | Abgerufen | Hinweise |
+|-------|--------|-----------|----------|
+| `wikipedia-2026-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2026_Winter_Olympics_medal_table | 2026-12-14 | Tabelle 1:1 übernommen. Gleichstände im Rang sind ausgeschrieben, AIN steht ohne Rang (vom IOC nicht offiziell gewertet). Totale laut Quelle: 116 / 118 / 115 = 349. |
+| `wikipedia-2026-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2026_Winter_Olympics_medal_winners | 2026-12-14 | 1 Zeile pro Medaille (bei geteilten Medaillen 1 Zeile pro Nation). Geschützte Leerzeichen wurden durch normale ersetzt, sonst ist der Inhalt per SHA-256 identisch mit der Seite. «Not awarded» ist weggelassen. |
+| `wikipedia-2022-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2022_Winter_Olympics_medal_table | 2026-12-14 | Stand nach der Neuverteilung im Eiskunstlauf-Teamwettbewerb (2024). Totale 109 / 109 / 110 = 328. |
+| `wikipedia-2022-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2022_Winter_Olympics_medal_winners | 2026-12-14 | Wie 2026 erfasst; per SHA-256 identisch mit der Seite. Sterne (*) bei Namen im Eiskunstlauf-Teamwettbewerb sind Fussnoten der Quelle und werden beim Import entfernt. |
+| `wikipedia-2018-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2018_Winter_Olympics_medal_table | 2026-12-14 | Stand nach Aberkennung Curling Mixed Doubles (OAR → NOR, 22.2.2018). Totale 103 / 102 / 102 = 307. |
+| `wikipedia-2018-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2018_Winter_Olympics_medal_winners | 2026-12-14 | Wie 2022 erfasst; per SHA-256 identisch mit der Seite (`010a4f7c…`). |
+| `wikipedia-2014-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2014_Winter_Olympics_medal_table | 2026-12-14 | Stand nach allen Doping-Entscheiden bis 19.9.2025. Totale 99 / 97 / 99 = 295. |
+| `wikipedia-2014-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2014_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Seite (`656f4983…`). **Veraltet** bei den Biathlon-Staffeln (Männer, Frauen): zeigt den Stand vor der Neuverteilung. |
+| `wikipedia-2014-biathlon-staffeln-2026-12-14.csv` | https://en.wikipedia.org/wiki/Biathlon_at_the_2014_Winter_Olympics_%E2%80%93_Men%27s_relay und …_Women%27s_relay | 2026-12-14 | Von Hand aus den Ranglisten übertragen (Ränge nach Disqualifikation Russlands). Ersetzt beim Import die beiden Staffeln der Gewinnerliste. |
+| `wikipedia-2010-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/2010_Winter_Olympics_medal_table | 2026-12-14 | Stand nach Neuverteilung Biathlon vom 19.9.2025. Totale 86 / 87 / 85 = 258. |
+| `wikipedia-2010-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_2010_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`b9a6c3b2…`); Platzhalter «shared silver» im Bronze-Feld (Biathlon Einzel Männer) weggelassen. **Veraltet** bei der Biathlon-Staffel Männer (RUS Bronze). |
+| `wikipedia-2010-biathlon-staffel-maenner-2026-12-14.csv` | https://en.wikipedia.org/wiki/Biathlon_at_the_2010_Winter_Olympics_%E2%80%93_Men%27s_relay | 2026-12-14 | Von Hand aus der Rangliste übertragen (Rang 3 Schweden nach Disqualifikation Russlands). Ersetzt beim Import die Staffel der Gewinnerliste. |
+
+Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
+
+Eckdaten (Daten, Teilnehmer, Rekorde) stammen aus dem Einleitungstext der Medaillenspiegel-Seite, die sich auf IOC-Angaben stützt.
+
+Eckdaten 2018 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2018_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 2014 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2014_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 2010 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2010_Winter_Olympics (nicht als Datei gespeichert).
