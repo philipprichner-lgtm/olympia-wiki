@@ -89,6 +89,33 @@ def spiegel(df):
     return t
 
 
+def personen(d):
+    """Eine Zeile je Person und Medaille (Teams aufgeteilt); «Ersatz:» ist nur eine Markierung."""
+    p = d.assign(athlet=d["athleten"].str.split("; ")).explode("athlet")
+    return p[p["athlet"].notna() & (p["athlet"] != "Ersatz:")]
+
+
+def saeulen(t, x_col, hoehe=360):
+    """Vertikal gestapelte Säulen Gold/Silber/Bronze je Jahr, Total als Label."""
+    fig = go.Figure()
+    for m in MEDAILLEN:
+        fig.add_bar(x=t[x_col], y=t[m], name=m,
+                    marker=dict(color=FARBEN[m], line=dict(color="white", width=2)),
+                    customdata=t[MEDAILLEN + ["Total"]].values,
+                    hovertemplate="<b>%{x}</b><br>Gold %{customdata[0]} · Silber %{customdata[1]} · "
+                                  "Bronze %{customdata[2]}<br>Total %{customdata[3]}<extra></extra>")
+    fig.add_scatter(x=t[x_col], y=t["Total"], mode="text", text=t["Total"].where(t["Total"] > 0, ""),
+                    textposition="top center", textfont=dict(color=TEXT_2, size=12),
+                    showlegend=False, hoverinfo="skip")
+    fig.update_layout(barmode="stack", bargap=0.3, height=hoehe, plot_bgcolor="white",
+                      margin=dict(l=10, r=10, t=40, b=10),
+                      legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, traceorder="normal"),
+                      xaxis=dict(type="category", title=None),
+                      yaxis=dict(title=None, gridcolor="#eeeeee", zeroline=False),
+                      hoverlabel=dict(bgcolor="white"))
+    return fig
+
+
 def gestapelt(t, label_col, hoehe_pro_zeile=26):
     """Horizontal gestapelte Balken Gold/Silber/Bronze, grösster Wert oben."""
     t = t.iloc[::-1]
@@ -161,9 +188,9 @@ k4.metric("Beste Nation", t.iloc[0]["nation_ioc"] if len(t) else "–",
           f"{t.iloc[0]['Gold']} Gold · {t.iloc[0]['Total']} Total" if len(t) else None,
           delta_color="off", delta_arrow="off", help=t.iloc[0]["nation"] if len(t) else None)
 
-tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs(
     ["🏅 Medaillenspiegel", "🌍 Weltkarte", "🎿 Sportarten", "👤 Athleten", "📋 Resultate",
-     "📈 Vergleich", "📊 Analysen"])
+     "📈 Vergleich", "📊 Analysen", "🔎 Profile"])
 
 # ---------------------------------------------------------------- 1 Medaillenspiegel
 with tab1:
@@ -228,7 +255,7 @@ with tab3:
 # ---------------------------------------------------------------- 4 Athleten
 with tab4:
     st.subheader("Erfolgreichste Athletinnen und Athleten")
-    ath = df.assign(athlet=df["athleten"].str.split("; ")).explode("athlet")
+    ath = personen(df)
     nur_einzel = st.checkbox("Nur Einzelwettbewerbe zählen", value=False)
     if nur_einzel:
         ath = ath[~ath["athleten"].str.contains(";", regex=False)]
@@ -599,3 +626,117 @@ with tab7:
         st.caption("Zahl = Medaillen der Nation in dieser Sportart; Farbe = Anteil an allen "
                    "Medaillen der Sportart an diesen Spielen. Die 15 erfolgreichsten Nationen. "
                    "Grundlage: Gewinnerlisten (Teams zählen je eine Medaille).")
+
+
+# ---------------------------------------------------------------- 8 Profile: Nation und Person
+def zaehle(d, nach):
+    z = (d.groupby([nach, "medaille"], observed=False).size().unstack("medaille", fill_value=0)
+         .reindex(columns=MEDAILLEN, fill_value=0).reset_index())
+    z["Total"] = z[MEDAILLEN].sum(axis=1)
+    return z[z["Total"] > 0]
+
+
+with tab8:
+    st.caption(f"Profile über alle erfassten Spiele ({min(alle_jahre)}–{max(alle_jahre)}); "
+               "die Filter links gelten hier nicht.")
+    profil = st.radio("Profil", ["Nation", "Athletin / Athlet"], horizontal=True, key="profil")
+    md = alle_medaillen()
+    sp_all = alle_spiegel()
+
+    # --- B7/B8 Nationenprofil (Schweiz vorausgewählt)
+    if profil == "Nation":
+        nationen = sorted(sp_all["nation"].unique())
+        nat = st.selectbox("Nation", nationen,
+                           index=nationen.index("Schweiz") if "Schweiz" in nationen else 0, key="prof_nat")
+        s_n = sp_all[sp_all["nation"] == nat]
+        m_n = md[md["nation"] == nat]
+        heim = [j for j, land in sorted(gastgeber().items()) if land == nat]
+        raenge = pd.to_numeric(s_n["rang"], errors="coerce")
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Medaillen", int(s_n["total"].sum()),
+                  f"{int(s_n['gold'].sum())} Gold · {int(s_n['silber'].sum())} Silber · "
+                  f"{int(s_n['bronze'].sum())} Bronze", delta_color="off", delta_arrow="off")
+        k2.metric("Spiele mit Medaille", s_n["jahr"].nunique())
+        if raenge.notna().any():
+            best = s_n.loc[raenge.idxmin()]
+            k3.metric("Bester Rang", f"{int(raenge.min())}.", str(best["jahr"]),
+                      delta_color="off", delta_arrow="off")
+        else:
+            k3.metric("Bester Rang", "–")
+        k4.metric("Heimspiele", len(heim), ", ".join(map(str, heim)) if heim else None,
+                  delta_color="off", delta_arrow="off")
+
+        st.subheader("Medaillen je Spiele")
+        js = [j for j in sorted(alle_jahre) if gab_es(nat, j)]
+        verlauf = (s_n.set_index("jahr")[["gold", "silber", "bronze", "total"]]
+                   .reindex(js, fill_value=0).reset_index())
+        verlauf.columns = ["jahr"] + MEDAILLEN + ["Total"]
+        verlauf["Jahr"] = [f"{j} 🏠" if j in heim else str(j) for j in verlauf["jahr"]]
+        st.plotly_chart(saeulen(verlauf, "Jahr"), use_container_width=True, config=PLOT_CFG)
+        st.caption("🏠 = Heimspiele. Gezeigt sind nur Spiele, in denen es die Nation als Team gab "
+                   "(siehe Hinweis im Tab «Vergleich»). Grundlage: offizielle Medaillenspiegel.")
+
+        if len(m_n):
+            c1, c2 = st.columns(2)
+            with c1:
+                st.subheader("Stärkste Sportarten")
+                sp_z = zaehle(m_n, "sportart").sort_values(["Gold", "Silber", "Bronze"], ascending=False)
+                st.plotly_chart(gestapelt(sp_z.head(10), "sportart"), use_container_width=True,
+                                config=PLOT_CFG)
+            with c2:
+                st.subheader("Erfolgreichste Personen")
+                p_z = zaehle(personen(m_n), "athlet").sort_values(
+                    ["Gold", "Silber", "Bronze", "athlet"], ascending=[False, False, False, True])
+                st.plotly_chart(gestapelt(p_z.head(10), "athlet"), use_container_width=True,
+                                config=PLOT_CFG)
+            erste = m_n.sort_values("jahr").iloc[0]
+            erstes_gold = m_n[m_n["medaille"] == "Gold"].sort_values("jahr")
+            txt = (f"Erste Medaille: **{erste['jahr']}**, {erste['medaille']} im "
+                   f"{erste['sportart']} ({erste['geschlecht']}, {erste['wettbewerb']})")
+            if len(erstes_gold):
+                g = erstes_gold.iloc[0]
+                txt += (f" · erstes Gold: **{g['jahr']}**, {g['sportart']} "
+                        f"({g['geschlecht']}, {g['wettbewerb']})")
+            st.markdown(txt + ".")
+            with st.expander(f"Alle {len(m_n)} Medaillen als Tabelle"):
+                st.dataframe(
+                    m_n.sort_values(["jahr", "medaille"], ascending=[False, True])
+                    [["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "athleten"]]
+                    .rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
+                                     "wettbewerb": "Wettbewerb", "medaille": "Medaille",
+                                     "athleten": "Athleten"}),
+                    hide_index=True, use_container_width=True)
+            st.caption("Sportarten und Personen zählen nach den Gewinnerlisten (Teammedaillen "
+                       "zählen für jedes Teammitglied). In wenigen Fällen weichen sie vom offiziellen "
+                       "Medaillenspiegel ab, z. B. 1924 Curling (siehe Wiki).")
+
+    # --- B6 Athletenkarriere
+    else:
+        pers = personen(md)
+        z = zaehle(pers, "athlet").sort_values(["Gold", "Silber", "Bronze"], ascending=False)
+        namen = list(z["athlet"])
+        st.caption("Tipp: Ins Feld tippen, um nach einem Namen zu suchen. Die Liste ist nach "
+                   "Erfolg sortiert.")
+        wer = st.selectbox("Person", namen, index=0, key="prof_person")
+        p = pers[pers["athlet"] == wer].sort_values(["jahr", "medaille"])
+        nat_p = sorted(p["nation"].unique())
+        k1, k2, k3 = st.columns(3)
+        k1.metric("Medaillen", len(p),
+                  " · ".join(f"{(p['medaille'] == m).sum()} {m}" for m in MEDAILLEN),
+                  delta_color="off", delta_arrow="off")
+        k2.metric("Spiele", p["jahr"].nunique(), f"{p['jahr'].min()}–{p['jahr'].max()}",
+                  delta_color="off", delta_arrow="off")
+        k3.metric("Nation", ", ".join(nat_p))
+        verlauf = zaehle(p, "jahr")
+        st.plotly_chart(saeulen(verlauf, "jahr", hoehe=320), use_container_width=True,
+                        config=PLOT_CFG)
+        st.dataframe(
+            p[["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "nation", "athleten"]]
+            .rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
+                             "wettbewerb": "Wettbewerb", "medaille": "Medaille", "nation": "Nation",
+                             "athleten": "Team / Athlet"}),
+            hide_index=True, use_container_width=True)
+        st.caption("Die Zuordnung erfolgt über den Namen, wie er in der Quelle steht. Gleichnamige "
+                   "Personen werden daher zusammengezählt, und unterschiedliche Schreibweisen "
+                   "derselben Person getrennt geführt.")
