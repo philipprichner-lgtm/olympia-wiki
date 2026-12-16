@@ -52,6 +52,8 @@
 | `wikipedia-1932-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1932_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`ab84c062…`). |
 | `wikipedia-1928-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1928_Winter_Olympics_medal_table | 2026-12-16 | Gleichstände Eisschnelllauf 500 m Männer (2 Gold, kein Silber, 3 Bronze); 10 000 m ohne Medaillen. Totale 14 / 12 / 15 = 41. |
 | `wikipedia-1928-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1928_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`3823e342…`); Hinweiszeile zur abgebrochenen 10 000 m vor dem Schreiben entfernt. |
+| `wikipedia-1924-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1924_Winter_Olympics_medal_table | 2026-12-16 | Enthält das Alpinismus-Gold «Mixed team» (Everest-Expedition 1922). Gleichstand 500 m (2 Bronze). Totale 17 / 16 / 17 = 50. |
+| `wikipedia-1924-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1924_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`6ee81214…`); die Zelle Curling-Silber mit zwei schwedischen Teams vor dem Schreiben in zwei Zeilen aufgeteilt. |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -79,3 +81,4 @@ Eckdaten 1948 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1948
 Eckdaten 1936 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1936_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1932 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1932_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1928 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1928_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1924 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1924_Winter_Olympics (nicht als Datei gespeichert).

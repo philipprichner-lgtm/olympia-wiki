@@ -56,6 +56,7 @@ def main(jahr):
         # Paare im Teamwettbewerb («A / B») als einzelne Namen führen
         athleten = "; ".join(re.sub(r"\*+$", "", a.strip())
                              for a in re.split(r";| / ", r["athleten"]))
+        athleten = athleten.replace("Alternates:", "Ersatz:")  # 1924: Ersatzspieler in der Quelle markiert
         out.append({
             "jahr": jahr, "spiele": cfg["slug"], "sportart": sport, "geschlecht": g,
             "wettbewerb": w, "wettbewerb_en": r["wettbewerb"], "medaille": MEDAILLE[r["medaille"]],
@@ -73,6 +74,7 @@ def main(jahr):
         })
 
     # --- Prüfungen -------------------------------------------------------
+    abw = cfg.get("abweichungen", {})  # bekannte, dokumentierte Widersprüche zwischen den Quellen
     zaehl = defaultdict(lambda: [0, 0, 0])
     for r in out:
         zaehl[r["nation_ioc"]][["Gold", "Silber", "Bronze"].index(r["medaille"])] += 1
@@ -80,9 +82,12 @@ def main(jahr):
         soll = [s["gold"], s["silber"], s["bronze"]]
         if sum(soll) != s["total"]:
             fehler.append(f"Summe falsch im Spiegel: {s['nation_ioc']}")
+        soll = [a + b for a, b in zip(soll, abw.get(s["nation_ioc"], [0, 0, 0]))]
         if zaehl[s["nation_ioc"]] != soll:
             fehler.append(f"{s['nation_ioc']}: Gewinnerliste {zaehl[s['nation_ioc']]} ≠ Spiegel {soll}")
-    if set(zaehl) != {s["nation_ioc"] for s in spiegel}:
+    if {k for k, v in zaehl.items() if any(v)} != {s["nation_ioc"] for s in spiegel
+                      if any(s[k] + d for k, d in zip(("gold", "silber", "bronze"),
+                                                      abw.get(s["nation_ioc"], [0, 0, 0])))}:
         fehler.append("Nationen in Gewinnerliste und Spiegel unterschiedlich")
     events = {(r["sportart"], r["geschlecht"], r["wettbewerb"]) for r in out}
     if len(events) != cfg["wettbewerbe"]:

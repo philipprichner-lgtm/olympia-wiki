@@ -233,3 +233,14 @@
 - **Widerspruch Eckdaten:** Athleten 464 (Medaillenspiegel-Artikel) vs. 467 (Infobox). Übernommen: Infobox.
 - Neue Zuordnung: Bob «Five-man» = Fünferbob (Männer). App: Deutschland-Zeitraum 1928–1936, 1952, ab 1992.
   1932–2026 danach neu importiert, Daten byte-genau unverändert; alle Spiele-Seiten neu gebaut, unverändert.
+
+## 2026-12-16 – Ingest Chamonix 1924
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1924 (Gewinnerliste per SHA-256 geprüft; Curling-Silber-Zelle mit zwei schwedischen Teams vor dem Schreiben in zwei Zeilen aufgeteilt).
+- Prüfung bestanden mit zwei dokumentierten Abweichungen (neues Config-Feld `abweichungen`, von `import_spiele.py` berücksichtigt): 50 Einträge, 16 Wettbewerbe; Medaillenspiegel 11 Einträge, Totale 17 / 16 / 17 = 50.
+- **Widerspruch Curling-Silber:** Gewinnerliste (laut ihr wie offizieller Bericht und IOC-Datenbank) zwei schwedische Silber-Teams; Medaillenspiegel 1 Silber für SWE. Beide Werte auf der Seite genannt.
+- **Alpinismus-Gold «Mixed team» (ZZX):** nur im Medaillenspiegel (Everest-Expedition 1922, kein Wettbewerb). Nation «Gemischtes Team» ergänzt, ohne Link und ohne Karte.
+- **Nachträgliche Änderung 12.09.1974:** Skispringen Bronze von Thorleif Haug (NOR) zu Anders Haugen (USA), Rechenfehler. Widerspruch: Haugens Alter 85 (Hauptartikel) vs. 83 (Medaillenspiegel-Artikel).
+- Curling und Militärpatrouille laut IOC (2006) offiziell; Militärpatrouille als eigene Sportart geführt (IOC heute: Biathlon).
+- **Widerspruch Eckdaten:** Athleten 304 (Infobox), 258 (IOC/Gewinnerliste), 313 (Sports-Reference), 291 (Mallon), 293 (offizieller Bericht); Schluss 5. vs. 4. Februar; Sportarten 5 vs. 9. Übernommen: Infobox.
+- Import: «Alternates:» in den Athletenlisten wird zu «Ersatz:». Neue Zuordnungen: Militärpatrouille, Mehrkampf.
+  1928–2026 danach neu importiert, Daten byte-genau unverändert; alle Spiele-Seiten neu gebaut.

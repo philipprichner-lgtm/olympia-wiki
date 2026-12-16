@@ -65,7 +65,7 @@ def main(jahr):
            "| Rang | Nation | IOC | Gold | Silber | Bronze | Total |",
            "|-----:|--------|-----|-----:|-------:|-------:|------:|"]
     for s in spiegel:
-        nation = s["nation"] if s["nation_ioc"] in OHNE_RANG else link(s["nation"])
+        nation = s["nation"] if s["nation_ioc"] in OHNE_RANG | {"ZZX"} else link(s["nation"])  # ZZX: keine Nation
         out.append(f"| {s['rang']} | {nation} | {s['nation_ioc']} | {s['gold']} | "
                    f"{s['silber']} | {s['bronze']} | {s['total']} |")
     tot = [sum(int(s[k]) for s in spiegel) for k in ("gold", "silber", "bronze", "total")]

@@ -64,6 +64,11 @@ SPIELE = {
     1928: {"slug": "1928-st-moritz", "ort": "St. Moritz", "abruf": "2026-12-16",
            "wettbewerbe": 13,
            "ohne_medaillen": "Eisschnelllauf 10 000 m Männer: wegen tauenden Eises abgebrochen, keine Medaillen vergeben."},
+    # Gewinnerliste minus Medaillenspiegel, je Nation [G, S, B]: in den Quellen widersprüchlich (siehe wiki/log.md)
+    1924: {"slug": "1924-chamonix", "ort": "Chamonix", "abruf": "2026-12-16",
+           "wettbewerbe": 16,
+           "abweichungen": {"SWE": [0, 1, 0],   # Curling: zwei schwedische Teams mit Silber in der Gewinnerliste
+                            "ZZX": [-1, 0, 0]}},  # Alpinismus-Gold (Everest 1922) nur im Medaillenspiegel
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -87,6 +92,7 @@ NATIONEN = {  # englischer Name (Wikipedia) -> (IOC-Code, deutscher Name)
     "South Korea": ("KOR", "Südkorea"), "Australia": ("AUS", "Australien"),
     "Great Britain": ("GBR", "Grossbritannien"), "Czech Republic": ("CZE", "Tschechien"),
     "Slovenia": ("SLO", "Slowenien"), "Spain": ("ESP", "Spanien"),
+    "Mixed team": ("ZZX", "Gemischtes Team"),  # 1924: Alpinismus-Preis an die Everest-Expedition 1922
     "Romania": ("ROU", "Rumänien"),
     "United Team of Germany": ("EUA", "Gesamtdeutsche Mannschaft"),
     "Brazil": ("BRA", "Brasilien"), "Kazakhstan": ("KAZ", "Kasachstan"),
@@ -112,6 +118,7 @@ OHNE_RANG = {"AIN"}
 SPORTARTEN = {
     "Alpine skiing": "Ski Alpin", "Biathlon": "Biathlon", "Bobsleigh": "Bob",
     "Cross-country skiing": "Langlauf", "Curling": "Curling",
+    "Military patrol": "Militärpatrouille",  # 1924, laut IOC seit 2006 offiziell
     "Figure skating": "Eiskunstlauf", "Freestyle skiing": "Freestyle-Skiing",
     "Ice hockey": "Eishockey", "Ice Hockey": "Eishockey", "Luge": "Rodeln",
     "Nordic combined": "Nordische Kombination",
@@ -230,6 +237,8 @@ WETTBEWERB = {
     "5,000 metres": "5000 m",
     # Schreibweisen 1976
     "4×10 km": "Staffel 4 × 10 km", "4×5 km": "Staffel 4 × 5 km",
+    # Schreibweisen 1924
+    "Military patrol": "Militärpatrouille", "All-round": "Mehrkampf",
     # Schreibweisen 1952
     "18 km": "18 km", "4×10 km relay": "Staffel 4 × 10 km",
     # Schreibweisen 1960
@@ -279,6 +288,8 @@ def geschlecht(sport, abschnitt, event):
         return "Männer"  # ohne Angabe: vor 2014 gab es nur Männerwettbewerbe (z. B. 2002)
     if sport == "Cross-country skiing":
         return "Männer"  # ohne Angabe (1948): Langlauf der Frauen erst ab 1952 olympisch
+    if sport == "Military patrol":
+        return "Männer"  # 1924 nur Männer (Frauen laut Quelle nur im Eiskunstlauf)
     if sport == "Speed skating":
         return "Männer"  # ohne Angabe (1952): Eisschnelllauf der Frauen erst ab 1960 olympisch
     raise ValueError(f"Kategorie unklar: {sport} / {event}")
