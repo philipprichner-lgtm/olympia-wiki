@@ -42,6 +42,8 @@
 | `wikipedia-1960-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1960_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`3bc347e3…`). |
 | `wikipedia-1956-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1956_Winter_Olympics_medal_table | 2026-12-16 | Gleichstand Eisschnelllauf 1500 m Männer (2 Gold, kein Silber). Totale 25 / 23 / 24 = 72. |
 | `wikipedia-1956-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1956_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`e95744b2…`); Bob-Schlittennamen («Italy I» usw.) bei der Extraktion entfernt. |
+| `wikipedia-1952-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1952_Winter_Olympics_medal_table | 2026-12-16 | Gleichstand Eisschnelllauf 500 m Männer (2 Bronze). Totale 22 / 22 / 23 = 67. |
+| `wikipedia-1952-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1952_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`de8715bb…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -64,3 +66,4 @@ Eckdaten 1968 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1968
 Eckdaten 1964 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1964_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1960 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1960_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1956 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1956_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1952 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1952_Winter_Olympics (nicht als Datei gespeichert).

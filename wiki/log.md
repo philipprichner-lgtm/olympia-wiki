@@ -186,3 +186,14 @@
 - Bob-Schlittennamen («Italy I», «Switzerland I», «USA I») bei der Extraktion aus der Athletenspalte entfernt.
 - App-Titel liest den Ortsnamen jetzt aus dem Frontmatter der Spiele-Seite («Cortina d'Ampezzo» statt «Cortina Dampezzo»).
 - Schreibweisen Eiskunstlauf «Men's» / «Ladies'» ergänzt. 1960–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Oslo 1952
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1952 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 67 Einträge, 22 Wettbewerbe, 13 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 22 / 22 / 23 = 67.
+- Gleichstand Eisschnelllauf 500 m Männer: zwei Bronze (CAN, NOR).
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Athleten 694 (Medaillenspiegel-Artikel) vs. 693 (Hauptartikel); Sportarten «6» vs. «4 (8 Disziplinen)». Übernommen: Hauptartikel.
+- Deutschland 1952 wie in der Quelle als «Germany» (GER) = Deutschland geführt; laut Hauptartikel nur westdeutsche Athleten.
+  App: Deutschland jetzt mit zwei Zeiträumen (bis 1952, ab 1992), Gesamtdeutsche Mannschaft 1956–1964.
+- Eisschnelllauf ohne Geschlechtsangabe als Männer zugeordnet (Frauen laut Quelle erst ab 1960). Schreibweisen «18 km», «4×10 km relay» ergänzt.
+  1956–2026 danach neu importiert, Daten byte-genau unverändert.

@@ -52,6 +52,8 @@ SPIELE = {
            "wettbewerbe": 27},
     1956: {"slug": "1956-cortina-dampezzo", "ort": "Cortina d'Ampezzo", "abruf": "2026-12-16",
            "wettbewerbe": 24},
+    1952: {"slug": "1952-oslo", "ort": "Oslo", "abruf": "2026-12-16",
+           "wettbewerbe": 22},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -216,6 +218,8 @@ WETTBEWERB = {
     "5,000 metres": "5000 m",
     # Schreibweisen 1976
     "4×10 km": "Staffel 4 × 10 km", "4×5 km": "Staffel 4 × 5 km",
+    # Schreibweisen 1952
+    "18 km": "18 km", "4×10 km relay": "Staffel 4 × 10 km",
     # Schreibweisen 1960
     "4 × 10 km relay": "Staffel 4 × 10 km", "3 × 5 km relay": "Staffel 3 × 5 km",
     # Schreibweisen 1964
@@ -261,6 +265,8 @@ def geschlecht(sport, abschnitt, event):
         return "Männer"  # olympisch bisher nur Männerwettbewerbe
     if sport == "Ski jumping":
         return "Männer"  # ohne Angabe: vor 2014 gab es nur Männerwettbewerbe (z. B. 2002)
+    if sport == "Speed skating":
+        return "Männer"  # ohne Angabe (1952): Eisschnelllauf der Frauen erst ab 1960 olympisch
     raise ValueError(f"Kategorie unklar: {sport} / {event}")
 
 
