@@ -48,6 +48,8 @@
 | `wikipedia-1948-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1948_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`6195cd5b…`). |
 | `wikipedia-1936-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1936_Winter_Olympics_medal_table | 2026-12-16 | Keine Gleichstände. Totale 17 / 17 / 17 = 51. |
 | `wikipedia-1936-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1936_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`08b9e97e…`). |
+| `wikipedia-1932-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1932_Winter_Olympics_medal_table | 2026-12-16 | Keine Gleichstände. Totale 14 / 14 / 14 = 42. |
+| `wikipedia-1932-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1932_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`ab84c062…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -73,3 +75,4 @@ Eckdaten 1956 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1956
 Eckdaten 1952 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1952_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1948 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1948_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1936 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1936_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1932 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1932_Winter_Olympics (nicht als Datei gespeichert).

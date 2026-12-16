@@ -215,3 +215,11 @@
 - **Widerspruch Eckdaten:** Athleten 646 (Medaillenspiegel-Artikel) vs. 672 (Infobox); Nationen 28 (Infobox, Medaillenspiegel-Artikel) vs. «49» im Fliesstext des Hauptartikels. Übernommen: Infobox.
 - Deutschland 1936 als GER = Deutschland. App: Deutschland-Zeitraum 1936, 1952 und ab 1992 (1928/1932 beim Ingest dieser Jahre ergänzen).
   1948–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Lake Placid 1932
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1932 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 42 Einträge, 14 Wettbewerbe, 10 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 14 / 14 / 14 = 42.
+- Keine Gleichstände, keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Schlussdatum 13. Februar (Infobox) vs. 15. Februar (Medaillenspiegel-Artikel). Übernommen: Infobox; laut Hauptartikel fand der Bob zwei Tage nach der Schlussfeier statt.
+- App: Deutschland-Zeitraum auf 1932–1936, 1952 und ab 1992 erweitert.
+  1936–2026 danach neu importiert, Daten byte-genau unverändert.

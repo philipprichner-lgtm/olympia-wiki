@@ -267,7 +267,7 @@ with tab5:
 # Nationen, die es nur in einem Zeitraum gab (erstes, letztes Jahr; None = offen).
 # Ausserhalb davon zeigt der Verlauf eine Lücke statt 0 Medaillen.
 ZEITRAUM = {
-    "Deutschland": [(1936, 1936), (1952, 1952), (1992, None)], "DDR": (1968, 1988), "BR Deutschland": (1968, 1988),
+    "Deutschland": [(1932, 1936), (1952, 1952), (1992, None)], "DDR": (1968, 1988), "BR Deutschland": (1968, 1988),
     "Gesamtdeutsche Mannschaft": (1956, 1964),
     "Sowjetunion": (None, 1988), "Vereintes Team": (1992, 1992), "Russland": (1994, 2014),
     "Tschechoslowakei": (None, 1992), "Tschechien": (1994, None), "Slowakei": (1994, None),
