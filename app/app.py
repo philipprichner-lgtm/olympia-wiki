@@ -267,7 +267,7 @@ with tab5:
 # Nationen, die es nur in einem Zeitraum gab (erstes, letztes Jahr; None = offen).
 # Ausserhalb davon zeigt der Verlauf eine Lücke statt 0 Medaillen.
 ZEITRAUM = {
-    "Deutschland": [(None, 1952), (1992, None)], "DDR": (1968, 1988), "BR Deutschland": (1968, 1988),
+    "Deutschland": [(1952, 1952), (1992, None)], "DDR": (1968, 1988), "BR Deutschland": (1968, 1988),
     "Gesamtdeutsche Mannschaft": (1956, 1964),
     "Sowjetunion": (None, 1988), "Vereintes Team": (1992, 1992), "Russland": (1994, 2014),
     "Tschechoslowakei": (None, 1992), "Tschechien": (1994, None), "Slowakei": (1994, None),
@@ -375,4 +375,4 @@ with tab6:
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
             st.caption("URS (bis 1988), EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
-                       "zusammengezählt, ebenso EUA (1956–1964), DDR und BR Deutschland (1968–1988) und Deutschland (1952 nur westdeutsche Athleten; ab 1992); Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")
+                       "zusammengezählt, ebenso EUA (1956–1964), DDR und BR Deutschland (1968–1988) und Deutschland (1952 nur westdeutsche Athleten, 1948 nicht eingeladen; ab 1992); Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

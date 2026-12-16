@@ -197,3 +197,13 @@
   App: Deutschland jetzt mit zwei Zeiträumen (bis 1952, ab 1992), Gesamtdeutsche Mannschaft 1956–1964.
 - Eisschnelllauf ohne Geschlechtsangabe als Männer zugeordnet (Frauen laut Quelle erst ab 1960). Schreibweisen «18 km», «4×10 km relay» ergänzt.
   1956–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest St. Moritz 1948
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1948 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 68 Einträge, 22 Wettbewerbe, 13 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 22 / 24 / 22 = 68.
+- Gleichstände: Abfahrt Männer zwei Bronze (beide SUI); Eisschnelllauf 500 m Männer drei Silber, keine Bronze. NOR und SWE gemeinsam Rang 1.
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Athleten 669 (Medaillenspiegel-Artikel) vs. 671 (Hauptartikel). Übernommen: Hauptartikel.
+- Deutschland und Japan nicht eingeladen. App: Deutschland-Zeitraum auf 1952 und ab 1992 gesetzt, 1948 bleibt leer.
+- Langlauf ohne Geschlechtsangabe als Männer zugeordnet (Frauen laut Quelle erst ab 1952). Schreibweise Skeleton «Men's individual» ergänzt.
+  1952–2026 danach neu importiert, Daten byte-genau unverändert.

@@ -54,6 +54,8 @@ SPIELE = {
            "wettbewerbe": 24},
     1952: {"slug": "1952-oslo", "ort": "Oslo", "abruf": "2026-12-16",
            "wettbewerbe": 22},
+    1948: {"slug": "1948-st-moritz", "ort": "St. Moritz", "abruf": "2026-12-16",
+           "wettbewerbe": 22},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -120,7 +122,8 @@ WETTBEWERB_SPORT = {
     ("Curling", "Mixed doubles"): "Mixed Doubles",
     ("Figure skating", "singles"): "Einzel", ("Luge", "singles"): "Einsitzer",
     ("Luge", "doubles"): "Doppelsitzer", ("Luge", "Doubles"): "Doppelsitzer",
-    ("Figure skating", "Ladies' singles"): "Einzel", ("Skeleton", "Men's"): "Einzel",
+    ("Figure skating", "Ladies' singles"): "Einzel", ("Skeleton", "Men's"): "Einzel", ("Skeleton", "Men's individual"): "Einzel",  # Schreibweise 1948
+   
     ("Skeleton", "Women's"): "Einzel", ("Ski mountaineering", "relay"): "Staffel",
     ("Biathlon", "Individual"): "Einzel",
     # Schreibweisen 2010 (Distanz im Namen)
@@ -265,6 +268,8 @@ def geschlecht(sport, abschnitt, event):
         return "Männer"  # olympisch bisher nur Männerwettbewerbe
     if sport == "Ski jumping":
         return "Männer"  # ohne Angabe: vor 2014 gab es nur Männerwettbewerbe (z. B. 2002)
+    if sport == "Cross-country skiing":
+        return "Männer"  # ohne Angabe (1948): Langlauf der Frauen erst ab 1952 olympisch
     if sport == "Speed skating":
         return "Männer"  # ohne Angabe (1952): Eisschnelllauf der Frauen erst ab 1960 olympisch
     raise ValueError(f"Kategorie unklar: {sport} / {event}")
