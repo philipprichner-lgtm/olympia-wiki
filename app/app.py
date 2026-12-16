@@ -55,15 +55,23 @@ def lade(jahr):
 
 
 @st.cache_data
-def ueberblick(spiele_slug):
+def abschnitt(spiele_slug, titel):
+    """Text eines Abschnitts («## <titel>») der Spiele-Seite, Wikilinks als Klartext."""
     p = WIKI / f"{spiele_slug}.md"
     if not p.exists():
         return None
     text = p.read_text(encoding="utf-8")
-    m = re.search(r"## Überblick\n(.*?)\n## ", text, re.S)
+    m = re.search(rf"^## {re.escape(titel)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not m:
         return None
-    return re.sub(r"\[\[[^\]|]*\\?\|([^\]]*)\]\]", r"\1", m.group(1)).strip()
+    return re.sub(r"\[\[[^\]|]*\\?\|([^\]]*)\]\]", r"\1", m.group(1)).strip() or None
+
+
+def download(tabelle, dateiname, key):
+    """CSV-Download; Semikolon und UTF-8 mit BOM, damit Excel (Schweiz) es direkt öffnet."""
+    st.download_button("⬇️ Als CSV herunterladen",
+                       tabelle.to_csv(index=False, sep=";").encode("utf-8-sig"),
+                       file_name=dateiname, mime="text/csv", key=key)
 
 
 def spiegel(df):
@@ -149,15 +157,28 @@ if not alle_jahre:
 
 with st.sidebar:
     st.header("Filter")
-    jahr = st.selectbox("Winterspiele", alle_jahre)
-    df_jahr = lade(jahr)
+    modus = st.radio("Auswahl", ["Einzelne Spiele", "Zeitraum"], horizontal=True)
+    if modus == "Einzelne Spiele":
+        jahr = st.selectbox("Winterspiele", alle_jahre)
+        jahre_sel = [jahr]
+    else:
+        auf = sorted(alle_jahre)
+        von, bis = st.select_slider("Zeitraum", options=auf,
+                                    value=(auf[-6] if len(auf) > 6 else auf[0], auf[-1]))
+        jahre_sel = [j for j in auf if von <= j <= bis]
+        jahr = None
+    einzel = len(jahre_sel) == 1
+    df_jahr = pd.concat([lade(j) for j in sorted(jahre_sel)], ignore_index=True)
     sportarten = st.multiselect("Sportart", sorted(df_jahr["sportart"].unique()),
                                 placeholder="alle")
     kategorien = [k for k in ["Männer", "Frauen", "Mixed", "Open"] if k in set(df_jahr["geschlecht"])]
     geschlechter = st.multiselect("Kategorie", kategorien, placeholder="alle")
     # Abrufdatum steht im Namen der Rohdatei: raw/wikipedia-<jahr>-medaillengewinner-<datum>.csv
-    rohdatei = sorted((ROOT / "raw").glob(f"wikipedia-{jahr}-medaillengewinner-*.csv"))
-    abruf = rohdatei[-1].stem.rsplit("-medaillengewinner-", 1)[1] if rohdatei else "?"
+    abrufe = set()
+    for j in jahre_sel:
+        rohdatei = sorted((ROOT / "raw").glob(f"wikipedia-{j}-medaillengewinner-*.csv"))
+        abrufe.add(rohdatei[-1].stem.rsplit("-medaillengewinner-", 1)[1] if rohdatei else "?")
+    abruf = " bis ".join(sorted(abrufe)[::max(1, len(abrufe) - 1)]) if len(abrufe) > 1 else abrufe.pop()
     st.caption(f"Quelle: Wikipedia (abgerufen {abruf}), geprüft gegen den Medaillenspiegel. "
                "Details: wiki/spiele und raw/QUELLEN.md")
 
@@ -168,18 +189,24 @@ if geschlechter:
     df = df[df["geschlecht"].isin(geschlechter)]
 
 slug = df_jahr["spiele"].iloc[0]
-ort = slug.split("-", 1)[1].replace("-", " ").title()
-_seite = WIKI / f"{slug}.md"  # genauer Ortsname (z. B. «Cortina d'Ampezzo») aus dem Frontmatter
-if _seite.exists():
-    _m = re.search(r"^ort:\s*(.+)$", _seite.read_text(encoding="utf-8"), re.M)
-    if _m:
-        ort = _m.group(1).strip()
-st.title(f"Olympische Winterspiele {jahr} · {ort}")
+if einzel:
+    ort = slug.split("-", 1)[1].replace("-", " ").title()
+    _seite = WIKI / f"{slug}.md"  # genauer Ortsname (z. B. «Cortina d'Ampezzo») aus dem Frontmatter
+    if _seite.exists():
+        _m = re.search(r"^ort:\s*(.+)$", _seite.read_text(encoding="utf-8"), re.M)
+        if _m:
+            ort = _m.group(1).strip()
+    st.title(f"Olympische Winterspiele {jahr} · {ort}")
+    etikett = str(jahr)
+else:
+    st.title(f"Olympische Winterspiele {jahre_sel[0]}–{jahre_sel[-1]}")
+    st.caption(f"{len(jahre_sel)} Spiele zusammengezählt: " + ", ".join(map(str, jahre_sel)))
+    etikett = f"{jahre_sel[0]}-{jahre_sel[-1]}"
 if sportarten or geschlechter:
     st.caption("Gefiltert: " + ", ".join(sportarten + geschlechter))
 
 t = spiegel(df)
-wettbewerbe = df.groupby(["sportart", "geschlecht", "wettbewerb"]).ngroups
+wettbewerbe = df.groupby(["jahr", "sportart", "geschlecht", "wettbewerb"]).ngroups
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Wettbewerbe", wettbewerbe)
 k2.metric("Medaillen", len(df))
@@ -200,14 +227,25 @@ with tab1:
         n = st.slider("Anzahl Nationen", 5, len(t), min(15, len(t))) if len(t) > 5 else len(t)
         st.plotly_chart(gestapelt(t.head(n), "nation"), use_container_width=True, config=PLOT_CFG)
         with st.expander("Als Tabelle"):
-            st.dataframe(t.rename(columns={"nation": "Nation", "nation_ioc": "IOC"}),
-                         hide_index=True, use_container_width=True)
+            tab_t = t.rename(columns={"nation": "Nation", "nation_ioc": "IOC"})
+            st.dataframe(tab_t, hide_index=True, use_container_width=True)
+            download(tab_t, f"medaillenspiegel-{etikett}.csv", "dl_spiegel")
+        if not einzel:
+            st.caption("Über mehrere Spiele aus den Gewinnerlisten zusammengezählt. Die Ränge "
+                       "gelten für den ganzen Zeitraum, nicht für einzelne Spiele.")
         if "AIN" in t["nation_ioc"].values:
             st.caption("AIN (Individuelle Neutrale Athleten) wird vom IOC nicht offiziell gewertet.")
-    text = ueberblick(slug)
-    if text:
-        with st.expander("Überblick aus dem Wiki"):
-            st.markdown(text)
+    if einzel:
+        for titel, label in (("Überblick", "Überblick aus dem Wiki"),
+                             ("Besonderheiten", "Besonderheiten: Gleichstände, Änderungen, Widersprüche"),
+                             ("Quellen", "Quellen")):
+            text = abschnitt(slug, titel)
+            if text:
+                with st.expander(label):
+                    st.markdown(text)
+    else:
+        st.caption("Überblick, Besonderheiten und Quellen gibt es je Spiele: links «Einzelne Spiele» "
+                   "wählen.")
 
 # ---------------------------------------------------------------- 2 Weltkarte
 with tab2:
@@ -282,13 +320,16 @@ with tab5:
         s = suche.lower()
         r = r[r["athleten"].str.lower().str.contains(s, regex=False)
               | r["wettbewerb"].str.lower().str.contains(s, regex=False)]
-    st.dataframe(
-        r[["sportart", "geschlecht", "wettbewerb", "medaille", "nation", "nation_ioc", "athleten"]]
-        .rename(columns={"sportart": "Sportart", "geschlecht": "Kategorie", "wettbewerb": "Wettbewerb",
-                         "medaille": "Medaille", "nation": "Nation", "nation_ioc": "IOC",
-                         "athleten": "Athleten"}),
-        hide_index=True, use_container_width=True)
-    st.caption(f"{len(r)} Einträge")
+    spalten = ([] if einzel else ["jahr"]) + ["sportart", "geschlecht", "wettbewerb", "medaille",
+                                              "nation", "nation_ioc", "athleten"]
+    res = r[spalten].rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
+                                     "wettbewerb": "Wettbewerb", "medaille": "Medaille",
+                                     "nation": "Nation", "nation_ioc": "IOC", "athleten": "Athleten"})
+    st.dataframe(res, hide_index=True, use_container_width=True)
+    c1, c2 = st.columns([1, 3])
+    c1.caption(f"{len(r)} Einträge")
+    with c2:
+        download(res, f"resultate-{etikett}.csv", "dl_resultate")
 
 # ---------------------------------------------------------------- 6 Vergleich über die Jahre
 # Nationen, die es nur in einem Zeitraum gab (erstes, letztes Jahr; None = offen).
@@ -317,7 +358,9 @@ with tab6:
     if len(alle_jahre) < 2:
         st.info("Für einen Vergleich braucht es mindestens zwei erfasste Spiele in data/.")
     else:
-        jahre_auf = sorted(alle_jahre)
+        jahre_auf = sorted(alle_jahre) if einzel else sorted(jahre_sel)
+        if not einzel:
+            st.caption(f"Vergleich im gewählten Zeitraum {jahre_auf[0]}–{jahre_auf[-1]}.")
         teile, ausgelassen = [], []
         for j in jahre_auf:
             d = lade(j)
@@ -401,6 +444,9 @@ with tab6:
             with st.expander("Als Tabelle"):
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
+                download(lang.rename(columns={"nation": "Nation", "nation_ioc": "IOC", "jahr": "Jahr"})
+                         [["Jahr", "Rang", "IOC", "Nation"] + MEDAILLEN + ["Total"]],
+                         f"vergleich-{jahre_v[0]}-{jahre_v[-1]}.csv", "dl_vergleich")
             st.caption("URS (bis 1988), EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
                        "zusammengezählt, ebenso EUA (1956–1964), DDR und BR Deutschland (1968–1988) und Deutschland (1928–1936; 1948 nicht eingeladen; 1952 nur westdeutsche Athleten; ab 1992); Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")
 
@@ -469,6 +515,8 @@ with tab7:
         with st.expander("Als Tabelle"):
             st.dataframe(ew.rename(columns={"nation": "Nation", "Spiele": "Spiele mit Medaille"}),
                          hide_index=True, use_container_width=True)
+            download(ew.rename(columns={"nation": "Nation", "Spiele": "Spiele mit Medaille"}),
+                     "ewiger-medaillenspiegel.csv", "dl_ewig")
         st.caption("Grundlage: offizielle Medaillenspiegel je Spiele. 1924 zählt der Spiegel ein "
                    "Curling-Silber für Schweden und das Alpinismus-Gold (Gemischtes Team) anders "
                    "als die Gewinnerliste; siehe Wiki-Seite 1924.")
@@ -522,6 +570,7 @@ with tab7:
                     f"im Mittel um **{h['Differenz Pp.'].mean():+.1f} Prozentpunkte**.")
         with st.expander("Als Tabelle"):
             st.dataframe(h.drop(columns="jahr"), hide_index=True, use_container_width=True)
+            download(h.drop(columns="jahr"), "heimvorteil.csv", "dl_heim")
         st.caption("Eine einfache Gegenüberstellung, keine Ursachenanalyse: Gastgeber stellen oft "
                    "grössere Teams, und Programme ändern sich. AIN (2026) ist nicht mitgezählt.")
 
@@ -554,6 +603,7 @@ with tab7:
                    "gleich starke Nationen ergäben dieselbe Konzentration.")
         with st.expander("Als Tabelle"):
             st.dataframe(k, hide_index=True, use_container_width=True)
+            download(k, "konzentration.csv", "dl_konz")
 
     # --- A4 Programm
     elif analyse == "Programm":
@@ -700,13 +750,13 @@ with tab8:
                         f"({g['geschlecht']}, {g['wettbewerb']})")
             st.markdown(txt + ".")
             with st.expander(f"Alle {len(m_n)} Medaillen als Tabelle"):
-                st.dataframe(
-                    m_n.sort_values(["jahr", "medaille"], ascending=[False, True])
-                    [["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "athleten"]]
-                    .rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
-                                     "wettbewerb": "Wettbewerb", "medaille": "Medaille",
-                                     "athleten": "Athleten"}),
-                    hide_index=True, use_container_width=True)
+                tab_n = (m_n.sort_values(["jahr", "medaille"], ascending=[False, True])
+                         [["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "athleten"]]
+                         .rename(columns={"jahr": "Jahr", "sportart": "Sportart",
+                                          "geschlecht": "Kategorie", "wettbewerb": "Wettbewerb",
+                                          "medaille": "Medaille", "athleten": "Athleten"}))
+                st.dataframe(tab_n, hide_index=True, use_container_width=True)
+                download(tab_n, f"medaillen-{nat}.csv", "dl_nation")
             st.caption("Sportarten und Personen zählen nach den Gewinnerlisten (Teammedaillen "
                        "zählen für jedes Teammitglied). In wenigen Fällen weichen sie vom offiziellen "
                        "Medaillenspiegel ab, z. B. 1924 Curling (siehe Wiki).")
@@ -731,12 +781,12 @@ with tab8:
         verlauf = zaehle(p, "jahr")
         st.plotly_chart(saeulen(verlauf, "jahr", hoehe=320), use_container_width=True,
                         config=PLOT_CFG)
-        st.dataframe(
-            p[["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "nation", "athleten"]]
-            .rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
-                             "wettbewerb": "Wettbewerb", "medaille": "Medaille", "nation": "Nation",
-                             "athleten": "Team / Athlet"}),
-            hide_index=True, use_container_width=True)
+        tab_p = (p[["jahr", "sportart", "geschlecht", "wettbewerb", "medaille", "nation", "athleten"]]
+                 .rename(columns={"jahr": "Jahr", "sportart": "Sportart", "geschlecht": "Kategorie",
+                                  "wettbewerb": "Wettbewerb", "medaille": "Medaille", "nation": "Nation",
+                                  "athleten": "Team / Athlet"}))
+        st.dataframe(tab_p, hide_index=True, use_container_width=True)
+        download(tab_p, f"medaillen-{wer}.csv", "dl_person")
         st.caption("Die Zuordnung erfolgt über den Namen, wie er in der Quelle steht. Gleichnamige "
                    "Personen werden daher zusammengezählt, und unterschiedliche Schreibweisen "
                    "derselben Person getrennt geführt.")
