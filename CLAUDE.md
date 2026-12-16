@@ -43,6 +43,8 @@ Feld `status`: `stub` (leer) → `entwurf` (gefüllt, ungeprüft) → `geprueft`
 Die Spiele-Seiten erzeugt `scripts/build_spiele.py <jahr>` aus `data/` und `scripts/texte/<jahr>-*.md`.
 Nie von Hand ändern: Text in `scripts/texte/` anpassen und das Skript neu ausführen.
 Neue Spiele: Eintrag in `scripts/spiele_config.py`, dann `import_spiele.py <jahr>` und `build_spiele.py <jahr>`.
+Die Nationenseiten (`wiki/nationen/`) und die Nationen-Tabelle in `wiki/index.md` erzeugt
+`scripts/build_nationen.py` aus allen `data/`-Dateien; nach jedem Import neu ausführen, nie von Hand ändern.
 
 ## Arbeitsabläufe
 

@@ -244,3 +244,9 @@
 - **Widerspruch Eckdaten:** Athleten 304 (Infobox), 258 (IOC/Gewinnerliste), 313 (Sports-Reference), 291 (Mallon), 293 (offizieller Bericht); Schluss 5. vs. 4. Februar; Sportarten 5 vs. 9. Übernommen: Infobox.
 - Import: «Alternates:» in den Athletenlisten wird zu «Ersatz:». Neue Zuordnungen: Militärpatrouille, Mehrkampf.
   1928–2026 danach neu importiert, Daten byte-genau unverändert; alle Spiele-Seiten neu gebaut.
+
+## 2026-12-16 – Nationenseiten
+- Neues Skript `scripts/build_nationen.py`: 49 Seiten in `wiki/nationen/` (alle Nationen mit mindestens einer Medaille; ohne AIN und das Gemischte Team 1924), dazu die Nationen-Tabelle in `wiki/index.md`.
+- Inhalt je Seite: Medaillen nach Spielen (aus den Medaillenspiegeln), Medaillen nach Sportart und die 10 erfolgreichsten Athleten (aus den Gewinnerlisten), Gastgeber-Spiele, Verweise auf historisch verwandte, getrennt gezählte Einträge.
+- Prüfung: Summe aller Seiten = Summe aller Medaillenspiegel ohne AIN/ZZX (1287 / 1286 / 1275). Einzige Abweichung Sportarten vs. Spiegel: Schweden 1924 (Curling-Silber), auf der Seite erklärt.
+- Alle Nationen-Links der Spiele-Seiten führen jetzt auf bestehende Seiten; offen sind nur noch die Sportarten-Seiten.
