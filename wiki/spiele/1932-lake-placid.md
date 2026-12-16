@@ -20,7 +20,7 @@ erste Winterspiele ausserhalb Europas. Eröffnet wurden sie von Gouverneur Frank
 252 Athletinnen und Athleten aus 17 Nationen traten in 14 Wettbewerben an, 8 Nationen weniger als
 1928. Zum Schlussdatum weichen die Quellen ab, siehe «Besonderheiten».
 
-← [[1928-st-moritz|1928 St Moritz]] · [[index|Übersicht]] · [[1936-garmisch-partenkirchen|1936 Garmisch-Partenkirchen]] →
+← [[1928-st-moritz|1928 St. Moritz]] · [[index|Übersicht]] · [[1936-garmisch-partenkirchen|1936 Garmisch-Partenkirchen]] →
 
 ## Überblick
 

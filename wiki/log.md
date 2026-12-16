@@ -223,3 +223,13 @@
 - **Widerspruch Eckdaten:** Schlussdatum 13. Februar (Infobox) vs. 15. Februar (Medaillenspiegel-Artikel). Übernommen: Infobox; laut Hauptartikel fand der Bob zwei Tage nach der Schlussfeier statt.
 - App: Deutschland-Zeitraum auf 1932–1936, 1952 und ab 1992 erweitert.
   1936–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest St. Moritz 1928
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1928 (Gewinnerliste per SHA-256 geprüft; die Hinweiszeile «competition was cancelled» zur 10 000 m vor dem Schreiben entfernt).
+- Prüfung bestanden: 41 Einträge, 13 Wettbewerbe mit Medaillen, 12 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 14 / 12 / 15 = 41.
+- Eisschnelllauf 10 000 m Männer abgebrochen (tauendes Eis), keine Medaillen; IOC-Entscheid zugunsten Jaffee von der ISU aufgehoben, US-Protest zu spät. Config: 13 Wettbewerbe mit Medaillen, neues Feld `ohne_medaillen`, das `build_spiele.py` auf der Seite ausgibt.
+- Gleichstände 500 m Männer: 2 Gold, kein Silber, 3 Bronze.
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Athleten 464 (Medaillenspiegel-Artikel) vs. 467 (Infobox). Übernommen: Infobox.
+- Neue Zuordnung: Bob «Five-man» = Fünferbob (Männer). App: Deutschland-Zeitraum 1928–1936, 1952, ab 1992.
+  1932–2026 danach neu importiert, Daten byte-genau unverändert; alle Spiele-Seiten neu gebaut, unverändert.

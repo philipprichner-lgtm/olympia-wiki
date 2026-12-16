@@ -50,6 +50,8 @@
 | `wikipedia-1936-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1936_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`08b9e97e…`). |
 | `wikipedia-1932-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1932_Winter_Olympics_medal_table | 2026-12-16 | Keine Gleichstände. Totale 14 / 14 / 14 = 42. |
 | `wikipedia-1932-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1932_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`ab84c062…`). |
+| `wikipedia-1928-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1928_Winter_Olympics_medal_table | 2026-12-16 | Gleichstände Eisschnelllauf 500 m Männer (2 Gold, kein Silber, 3 Bronze); 10 000 m ohne Medaillen. Totale 14 / 12 / 15 = 41. |
+| `wikipedia-1928-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1928_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`3823e342…`); Hinweiszeile zur abgebrochenen 10 000 m vor dem Schreiben entfernt. |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -76,3 +78,4 @@ Eckdaten 1952 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1952
 Eckdaten 1948 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1948_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1936 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1936_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1932 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1932_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1928 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1928_Winter_Olympics (nicht als Datei gespeichert).

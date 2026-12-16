@@ -76,6 +76,8 @@ def main(jahr):
     out.append("\n## Resultate nach Sportart\n")
     out.append(f"Medaillengewinner aller {cfg['wettbewerbe']} Wettbewerbe. Bei Teams mit mehr als "
                f"{TEAM_NAMEN_MAX} Mitgliedern stehen die Namen in `data/{jahr}_medaillen.csv`.\n")
+    if cfg.get("ohne_medaillen"):
+        out.append(f"Ohne Medaillen: {cfg['ohne_medaillen']}\n")
     sports = OrderedDict()
     for r in medaillen:
         ev = sports.setdefault(r["sportart"], OrderedDict()).setdefault(
