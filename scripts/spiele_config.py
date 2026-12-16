@@ -38,6 +38,8 @@ SPIELE = {
            "wettbewerbe": 46},
     1984: {"slug": "1984-sarajevo", "ort": "Sarajevo", "abruf": "2026-12-14",
            "wettbewerbe": 39},
+    1980: {"slug": "1980-lake-placid", "ort": "Lake Placid", "abruf": "2026-12-16",
+           "wettbewerbe": 38},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -85,7 +87,7 @@ SPORTARTEN = {
     "Alpine skiing": "Ski Alpin", "Biathlon": "Biathlon", "Bobsleigh": "Bob",
     "Cross-country skiing": "Langlauf", "Curling": "Curling",
     "Figure skating": "Eiskunstlauf", "Freestyle skiing": "Freestyle-Skiing",
-    "Ice hockey": "Eishockey", "Luge": "Rodeln",
+    "Ice hockey": "Eishockey", "Ice Hockey": "Eishockey", "Luge": "Rodeln",
     "Nordic combined": "Nordische Kombination",
     "Short-track speed skating": "Shorttrack", "Short track speed skating": "Shorttrack",
     "Skeleton": "Skeleton", "Ski jumping": "Skispringen",

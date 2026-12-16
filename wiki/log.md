@@ -125,3 +125,10 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1272 Athleten, Hauptartikel 1273. Übernommen: Hauptartikel.
 - Schreibweisen 1984 ergänzt (Langlauf ohne Stilangabe, «1,000 metres» usw., Eiskunstlauf «Men»/«Ladies»).
   1988–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Lake Placid 1980
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1980 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 115 Einträge, 38 Wettbewerbe, 19 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 38 / 39 / 38 = 115.
+- Gleichstände Normalschanze (2× Silber) und 1000 m Eisschnelllauf Männer (2× Bronze). Keine nachträglichen Medaillenänderungen.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1072 Athleten, Hauptartikel 1073. Übernommen: Hauptartikel.
+- Schreibweise «Ice Hockey» ergänzt. 1984–2026 danach neu importiert, Daten byte-genau unverändert.

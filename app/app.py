@@ -128,7 +128,10 @@ with st.sidebar:
                                 placeholder="alle")
     kategorien = [k for k in ["Männer", "Frauen", "Mixed", "Open"] if k in set(df_jahr["geschlecht"])]
     geschlechter = st.multiselect("Kategorie", kategorien, placeholder="alle")
-    st.caption("Quelle: Wikipedia (abgerufen 2026-12-14), geprüft gegen den Medaillenspiegel. "
+    # Abrufdatum steht im Namen der Rohdatei: raw/wikipedia-<jahr>-medaillengewinner-<datum>.csv
+    rohdatei = sorted((ROOT / "raw").glob(f"wikipedia-{jahr}-medaillengewinner-*.csv"))
+    abruf = rohdatei[-1].stem.rsplit("-medaillengewinner-", 1)[1] if rohdatei else "?"
+    st.caption(f"Quelle: Wikipedia (abgerufen {abruf}), geprüft gegen den Medaillenspiegel. "
                "Details: wiki/spiele und raw/QUELLEN.md")
 
 df = df_jahr

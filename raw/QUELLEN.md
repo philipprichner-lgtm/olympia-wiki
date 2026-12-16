@@ -28,6 +28,8 @@
 | `wikipedia-1988-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1988_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`567e4fb9…`). |
 | `wikipedia-1984-medaillenspiegel-2026-12-14.csv` | https://en.wikipedia.org/wiki/1984_Winter_Olympics_medal_table | 2026-12-14 | Keine Gleichstände, keine aberkannten Medaillen. Totale 39 / 39 / 39 = 117. |
 | `wikipedia-1984-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1984_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`346ebb27…`). |
+| `wikipedia-1980-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1980_Winter_Olympics_medal_table | 2026-12-16 | Gleichstände: Normalschanze (2× Silber, keine Bronze), 1000 m Eisschnelllauf Männer (2× Bronze). Totale 38 / 39 / 38 = 115. |
+| `wikipedia-1980-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1980_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`04bbd80d…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -43,3 +45,4 @@ Eckdaten 1994 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1994
 Eckdaten 1992 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1992_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1988 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1988_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1984 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1984_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1980 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1980_Winter_Olympics (nicht als Datei gespeichert).
