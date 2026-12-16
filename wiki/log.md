@@ -156,3 +156,14 @@
 - Keine nachträglichen Medaillenänderungen in den Quellen (Disqualifikationen Schranz und DDR-Rodlerinnen erfolgten während der Spiele).
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel Beginn 4. Februar und 1158 Athleten, Hauptartikel 6. Februar und 1163. Übernommen: Hauptartikel.
 - Nation Rumänien (ROU) in Config und App-Weltkarte ergänzt. 1972–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Innsbruck 1964
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1964 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 104 Einträge, 34 Wettbewerbe, 14 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 34 / 39 / 31 = 104.
+- **Nachträgliche Änderungen Paarlauf:** 1966 Disqualifikation Kilius/Bäumler (EUA), 1987 Silber zurück,
+  Dezember 2013 IOC-Klärung: Silber EUA und CAN, Bronze USA. Daten entsprechen diesem Stand.
+- **Widerspruch Paarlauf:** Profivertrag laut Medaillenspiegel-Artikel «während», laut Hauptartikel «vor» den Spielen unterschrieben.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1091 Athleten, Hauptartikel 1095. Übernommen: Hauptartikel.
+- Neue historische Nation Gesamtdeutsche Mannschaft (EUA) in Config und App (eigene Reihe, nicht mit DDR/BR Deutschland/Deutschland zusammengezählt);
+  DDR und BR Deutschland im App-Vergleich jetzt erst ab 1968.
+- Schreibweisen «3 x 5 km relay» und Nordische Kombination «Men's» ergänzt. 1968–2026 danach neu importiert, Daten byte-genau unverändert.

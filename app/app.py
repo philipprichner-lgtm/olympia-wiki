@@ -26,7 +26,7 @@ SERIEN = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a
 PLUS, MINUS = "#257de0", "#ec4647"  # divergierend: Zunahme blau, Abnahme rot
 PLOT_CFG = {"displayModeBar": False}
 
-# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026, EUN 1992, URS, TCH, YUG, GDR und FRG entsprechen keinem heutigen Land und fehlen deshalb)
+# IOC-Code -> ISO-3 für die Weltkarte (AIN 2026, EUN 1992, URS, TCH, YUG, GDR, FRG und EUA entsprechen keinem heutigen Land und fehlen deshalb)
 ISO3 = {
     "NOR": "NOR", "USA": "USA", "NED": "NLD", "ITA": "ITA", "GER": "DEU", "FRA": "FRA",
     "SWE": "SWE", "SUI": "CHE", "AUT": "AUT", "JPN": "JPN", "CAN": "CAN", "CHN": "CHN",
@@ -262,7 +262,8 @@ with tab5:
 # Nationen, die es nur in einem Zeitraum gab (erstes, letztes Jahr; None = offen).
 # Ausserhalb davon zeigt der Verlauf eine Lücke statt 0 Medaillen.
 ZEITRAUM = {
-    "Deutschland": (1992, None), "DDR": (None, 1988), "BR Deutschland": (None, 1988),
+    "Deutschland": (1992, None), "DDR": (1968, 1988), "BR Deutschland": (1968, 1988),
+    "Gesamtdeutsche Mannschaft": (None, 1964),
     "Sowjetunion": (None, 1988), "Vereintes Team": (1992, 1992), "Russland": (1994, 2014),
     "Tschechoslowakei": (None, 1992), "Tschechien": (1994, None), "Slowakei": (1994, None),
     "Jugoslawien": (None, 1992), "Slowenien": (1992, None), "Kroatien": (1992, None),
@@ -367,4 +368,4 @@ with tab6:
                 st.dataframe(breit.sort_values("Veränderung", ascending=False),
                              use_container_width=True)
             st.caption("URS (bis 1988), EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
-                       "zusammengezählt; Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")
+                       "zusammengezählt, ebenso EUA (bis 1964), DDR und BR Deutschland (1968–1988) und Deutschland (ab 1992); Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")

@@ -46,6 +46,8 @@ SPIELE = {
            "wettbewerbe": 35},
     1968: {"slug": "1968-grenoble", "ort": "Grenoble", "abruf": "2026-12-16",
            "wettbewerbe": 35},
+    1964: {"slug": "1964-innsbruck", "ort": "Innsbruck", "abruf": "2026-12-16",
+           "wettbewerbe": 34},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -70,6 +72,7 @@ NATIONEN = {  # englischer Name (Wikipedia) -> (IOC-Code, deutscher Name)
     "Great Britain": ("GBR", "Grossbritannien"), "Czech Republic": ("CZE", "Tschechien"),
     "Slovenia": ("SLO", "Slowenien"), "Spain": ("ESP", "Spanien"),
     "Romania": ("ROU", "Rumänien"),
+    "United Team of Germany": ("EUA", "Gesamtdeutsche Mannschaft"),
     "Brazil": ("BRA", "Brasilien"), "Kazakhstan": ("KAZ", "Kasachstan"),
     "Poland": ("POL", "Polen"), "New Zealand": ("NZL", "Neuseeland"),
     "Finland": ("FIN", "Finnland"), "Latvia": ("LAT", "Lettland"),
@@ -131,6 +134,7 @@ WETTBEWERB_SPORT = {
     ("Nordic combined", "individual"): "Einzel",
     ("Ski jumping", "normal hill"): "Normalschanze Einzel",
     ("Ski jumping", "large hill"): "Grossschanze Einzel",
+    ("Nordic combined", "Men's"): "Einzel",  # Schreibweise 1964
     ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
     ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",
     ("Biathlon", "4 × 7.5 km"): "Staffel", ("Biathlon", "4 x 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
@@ -206,6 +210,8 @@ WETTBEWERB = {
     "5,000 metres": "5000 m",
     # Schreibweisen 1976
     "4×10 km": "Staffel 4 × 10 km", "4×5 km": "Staffel 4 × 5 km",
+    # Schreibweisen 1964
+    "3 x 5 km relay": "Staffel 3 × 5 km",
     # Schreibweisen 1972
     "3×5 km": "Staffel 3 × 5 km", "10000 metres": "10 000 m",
     # Schreibweisen 1988
