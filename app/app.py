@@ -1,7 +1,7 @@
 """Olympia-Wiki – grafische Auswertung der Winterspiele-Resultate.
 
 Start (im Ordner olympia-wiki):  python -m streamlit run app/app.py
-Liest nur data/<jahr>_medaillen.csv und wiki/spiele/*.md – schreibt nichts.
+Liest nur data/<jahr>_medaillen.csv, data/<jahr>_medaillenspiegel.csv und wiki/spiele/*.md – schreibt nichts.
 """
 import re
 from pathlib import Path
@@ -161,9 +161,9 @@ k4.metric("Beste Nation", t.iloc[0]["nation_ioc"] if len(t) else "–",
           f"{t.iloc[0]['Gold']} Gold · {t.iloc[0]['Total']} Total" if len(t) else None,
           delta_color="off", delta_arrow="off", help=t.iloc[0]["nation"] if len(t) else None)
 
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
     ["🏅 Medaillenspiegel", "🌍 Weltkarte", "🎿 Sportarten", "👤 Athleten", "📋 Resultate",
-     "📈 Vergleich"])
+     "📈 Vergleich", "📊 Analysen"])
 
 # ---------------------------------------------------------------- 1 Medaillenspiegel
 with tab1:
@@ -376,3 +376,226 @@ with tab6:
                              use_container_width=True)
             st.caption("URS (bis 1988), EUN (1992), RUS (1994–2014), OAR (2018), ROC (2022) und AIN (2026) sind verschiedene Teams und werden nicht "
                        "zusammengezählt, ebenso EUA (1956–1964), DDR und BR Deutschland (1968–1988) und Deutschland (1928–1936; 1948 nicht eingeladen; 1952 nur westdeutsche Athleten; ab 1992); Jahre, in denen es eine Nation nicht gab, bleiben im Verlauf leer. Wettbewerbsprogramme unterscheiden sich zwischen den Spielen.")
+
+
+# ---------------------------------------------------------------- 7 Analysen über alle Spiele
+@st.cache_data(ttl=30)
+def alle_spiegel():
+    """Offizielle Medaillenspiegel aller Spiele (data/<jahr>_medaillenspiegel.csv)."""
+    teile = [pd.read_csv(DATA / f"{j}_medaillenspiegel.csv") for j in sorted(alle_jahre)]
+    return pd.concat(teile, ignore_index=True)
+
+
+@st.cache_data(ttl=30)
+def alle_medaillen():
+    return pd.concat([lade(j) for j in sorted(alle_jahre)], ignore_index=True)
+
+
+@st.cache_data
+def gastgeber():
+    """Jahr -> Gastgeberland (Feld «land» im Frontmatter der Spiele-Seiten)."""
+    g = {}
+    for p in WIKI.glob("*.md"):
+        text = p.read_text(encoding="utf-8")
+        mj, ml = re.search(r"^jahr:\s*(\d{4})", text, re.M), re.search(r"^land:\s*(.+)$", text, re.M)
+        if mj and ml:
+            g[int(mj.group(1))] = ml.group(1).strip()
+    return g
+
+
+def linien(fig, x, y, name, farbe):
+    fig.add_scatter(x=x, y=y, name=name, mode="lines+markers", line=dict(color=farbe, width=2),
+                    marker=dict(size=8, color=farbe, line=dict(color="white", width=2)))
+
+
+# Vereinfachende Zusammenfassung für den ewigen Medaillenspiegel (nur auf Wunsch)
+GRUPPEN = {
+    "Sowjetunion / Russland": {"URS", "EUN", "RUS", "OAR", "ROC"},
+    "Deutschland (alle Teams)": {"GER", "EUA", "FRG", "GDR"},
+}
+
+with tab7:
+    st.caption("Diese Analysen umfassen alle erfassten Spiele "
+               f"({min(alle_jahre)}–{max(alle_jahre)}); die Filter links gelten hier nicht.")
+    analyse = st.radio("Analyse", ["Ewiger Medaillenspiegel", "Heimvorteil", "Konzentration",
+                                   "Programm", "Dominanz"], horizontal=True, key="analyse")
+    sp = alle_spiegel()
+    sp = sp[sp["nation_ioc"] != "AIN"] if analyse in ("Heimvorteil", "Konzentration") else sp
+
+    # --- A1 Ewiger Medaillenspiegel
+    if analyse == "Ewiger Medaillenspiegel":
+        c1, c2 = st.columns([2, 1])
+        zus = c1.checkbox("Nachfolge-Teams zusammenfassen (vereinfachend)", value=False,
+                          help="URS, EUN, RUS, OAR und ROC sowie GER, EUA, FRG und GDR "
+                               "werden zu je einer Zeile addiert. Das IOC führt sie getrennt.")
+        n = c2.slider("Anzahl Nationen", 5, 40, 20, key="ewig_n")
+        e = sp.rename(columns={"gold": "Gold", "silber": "Silber", "bronze": "Bronze", "total": "Total"})
+        if zus:
+            for name, codes in GRUPPEN.items():
+                e.loc[e["nation_ioc"].isin(codes), ["nation", "nation_ioc"]] = [name, "+"]
+        ew = (e.groupby("nation").agg(Gold=("Gold", "sum"), Silber=("Silber", "sum"),
+                                     Bronze=("Bronze", "sum"), Total=("Total", "sum"),
+                                     Spiele=("jahr", "nunique"))
+              .sort_values(["Gold", "Silber", "Bronze"], ascending=False).reset_index())
+        st.plotly_chart(gestapelt(ew.head(n), "nation"), use_container_width=True,
+                        config=PLOT_CFG)
+        with st.expander("Als Tabelle"):
+            st.dataframe(ew.rename(columns={"nation": "Nation", "Spiele": "Spiele mit Medaille"}),
+                         hide_index=True, use_container_width=True)
+        st.caption("Grundlage: offizielle Medaillenspiegel je Spiele. 1924 zählt der Spiegel ein "
+                   "Curling-Silber für Schweden und das Alpinismus-Gold (Gemischtes Team) anders "
+                   "als die Gewinnerliste; siehe Wiki-Seite 1924.")
+
+    # --- A2 Heimvorteil
+    elif analyse == "Heimvorteil":
+        st.subheader("Holen Gastgeber zu Hause mehr Medaillen?")
+        st.caption("Medaillenanteil = Medaillen der Nation ÷ alle Medaillen der Spiele. Der Anteil "
+                   "macht Spiele mit unterschiedlich vielen Wettbewerben vergleichbar. Vergleich mit "
+                   "dem Durchschnitt der Spiele direkt davor und danach (soweit es die Nation gab).")
+        tot = sp.groupby("jahr")["total"].sum()
+        anteil = sp.assign(a=sp["total"] / sp["jahr"].map(tot) * 100).pivot_table(
+            index="nation", columns="jahr", values="a", aggfunc="sum")
+        js = sorted(alle_jahre)
+        zeilen = []
+        for j, land in sorted(gastgeber().items()):
+            if j not in js:
+                continue
+            i = js.index(j)
+            nachbarn = [x for x in (js[i - 1] if i > 0 else None, js[i + 1] if i + 1 < len(js) else None)
+                        if x is not None and gab_es(land, x)]
+            heim = anteil.at[land, j] if land in anteil.index and pd.notna(anteil.at[land, j]) else 0.0
+            sonst = [anteil.at[land, x] if land in anteil.index and pd.notna(anteil.at[land, x]) else 0.0
+                     for x in nachbarn]
+            zeilen.append({"Spiele": f"{j} {land}", "jahr": j, "Gastgeber": land,
+                           "Zu Hause %": round(heim, 1),
+                           "Davor/danach %": round(sum(sonst) / len(sonst), 1) if sonst else None,
+                           "Vergleich": ", ".join(map(str, nachbarn))})
+        h = pd.DataFrame(zeilen).dropna(subset=["Davor/danach %"])
+        h["Differenz Pp."] = (h["Zu Hause %"] - h["Davor/danach %"]).round(1)
+        fig = go.Figure()
+        for _, r in h.iterrows():  # Verbindungslinie je Spiele (Hantel)
+            fig.add_scatter(x=[r["Davor/danach %"], r["Zu Hause %"]], y=[r["Spiele"]] * 2,
+                            mode="lines", line=dict(color="#cccccc", width=2),
+                            showlegend=False, hoverinfo="skip")
+        fig.add_scatter(x=h["Davor/danach %"], y=h["Spiele"], mode="markers", name="Davor/danach",
+                        marker=dict(size=11, color=SERIEN[1], line=dict(color="white", width=2)),
+                        hovertemplate="<b>%{y}</b><br>Davor/danach: %{x:.1f} %<extra></extra>")
+        fig.add_scatter(x=h["Zu Hause %"], y=h["Spiele"], mode="markers", name="Zu Hause",
+                        marker=dict(size=11, color=SERIEN[0], line=dict(color="white", width=2)),
+                        hovertemplate="<b>%{y}</b><br>Zu Hause: %{x:.1f} %<extra></extra>")
+        fig.update_layout(height=max(320, 28 * len(h) + 100), plot_bgcolor="white",
+                          margin=dict(l=10, r=10, t=40, b=10),
+                          legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                          xaxis=dict(title="Anteil an allen Medaillen (%)", gridcolor="#eeeeee",
+                                     zeroline=False, rangemode="tozero"),
+                          yaxis=dict(title=None, autorange="reversed"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        besser = (h["Differenz Pp."] > 0).sum()
+        st.markdown(f"In **{besser} von {len(h)}** Fällen war der Medaillenanteil zu Hause höher; "
+                    f"im Mittel um **{h['Differenz Pp.'].mean():+.1f} Prozentpunkte**.")
+        with st.expander("Als Tabelle"):
+            st.dataframe(h.drop(columns="jahr"), hide_index=True, use_container_width=True)
+        st.caption("Eine einfache Gegenüberstellung, keine Ursachenanalyse: Gastgeber stellen oft "
+                   "grössere Teams, und Programme ändern sich. AIN (2026) ist nicht mitgezählt.")
+
+    # --- A3 Konzentration
+    elif analyse == "Konzentration":
+        st.subheader("Wie stark konzentrieren sich die Medaillen auf wenige Nationen?")
+        zeilen = []
+        for j, g in sp.groupby("jahr"):
+            a = g["total"] / g["total"].sum()
+            hhi = (a ** 2).sum() * 10000
+            zeilen.append({"Jahr": str(j), "Nationen mit Medaille": len(g),
+                           "Top-3-Anteil %": round(a.nlargest(3).sum() * 100, 1),
+                           "HHI": round(hhi), "Effektive Anzahl Nationen": round(10000 / hhi, 1)})
+        k = pd.DataFrame(zeilen)
+        c1, c2 = st.columns(2)
+        for spalte, ziel, farbe in (("Top-3-Anteil %", c1, SERIEN[0]),
+                                    ("Effektive Anzahl Nationen", c2, SERIEN[2])):
+            fig = go.Figure()
+            linien(fig, k["Jahr"], k[spalte], spalte, farbe)
+            fig.update_traces(hovertemplate="%{x}: %{y}<extra></extra>")
+            fig.update_layout(title=dict(text=spalte, font=dict(size=15)), height=340,
+                              plot_bgcolor="white", showlegend=False,
+                              margin=dict(l=10, r=10, t=50, b=10),
+                              xaxis=dict(type="category", title=None),
+                              yaxis=dict(gridcolor="#eeeeee", zeroline=False, rangemode="tozero"))
+            ziel.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        st.caption("Top-3-Anteil: Anteil der drei medaillenstärksten Nationen an allen Medaillen. "
+                   "HHI (Herfindahl-Hirschman-Index) = Summe der quadrierten Marktanteile × 10 000, "
+                   "wie in der Wettbewerbsanalyse. Effektive Anzahl Nationen = 10 000 ÷ HHI: so viele "
+                   "gleich starke Nationen ergäben dieselbe Konzentration.")
+        with st.expander("Als Tabelle"):
+            st.dataframe(k, hide_index=True, use_container_width=True)
+
+    # --- A4 Programm
+    elif analyse == "Programm":
+        st.subheader("Wie hat sich das Wettbewerbsprogramm entwickelt?")
+        md = alle_medaillen()
+        ev = md.drop_duplicates(["jahr", "sportart", "geschlecht", "wettbewerb"])
+        kat = (ev.groupby(["jahr", "geschlecht"]).size().unstack(fill_value=0)
+               .reindex(columns=["Männer", "Frauen", "Mixed", "Open"], fill_value=0))
+        fig = go.Figure()
+        for i, c in enumerate(kat.columns):
+            fig.add_bar(x=kat.index, y=kat[c], name=c,
+                        marker=dict(color=SERIEN[i], line=dict(color="white", width=2)),
+                        hovertemplate=f"<b>%{{x}}</b> · {c}: %{{y}}<extra></extra>")
+        fig.add_scatter(x=kat.index, y=kat.sum(axis=1), mode="text", text=kat.sum(axis=1),
+                        textposition="top center", textfont=dict(color=TEXT_2), showlegend=False,
+                        hoverinfo="skip")
+        fig.update_layout(barmode="stack", height=420, plot_bgcolor="white", bargap=0.3,
+                          margin=dict(l=10, r=10, t=40, b=10),
+                          legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                          xaxis=dict(type="category", title=None),
+                          yaxis=dict(title="Wettbewerbe mit Medaillen", gridcolor="#eeeeee"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        frauen = (kat["Frauen"] + kat["Mixed"]) / kat.sum(axis=1) * 100
+        st.markdown(f"Anteil Frauen- und Mixed-Wettbewerbe: **{frauen.iloc[0]:.0f} %** "
+                    f"({kat.index[0]}) → **{frauen.iloc[-1]:.0f} %** ({kat.index[-1]}).")
+        hm = ev.pivot_table(index="sportart", columns="jahr", values="wettbewerb", aggfunc="size",
+                            fill_value=0)
+        hm = hm.loc[hm.sum(axis=1).sort_values(ascending=False).index]
+        fig = go.Figure(go.Heatmap(
+            z=hm.values, x=[str(c) for c in hm.columns], y=hm.index,
+            text=hm.map(lambda v: str(v) if v else "").values, texttemplate="%{text}",
+            colorscale=[[0, "#ffffff"]] + [[(i + 1) / len(SEQ_BLAU), c] for i, c in enumerate(SEQ_BLAU)],
+            xgap=2, ygap=2, colorbar=dict(title="Wettbewerbe"),
+            hovertemplate="<b>%{y}</b> %{x}: %{z} Wettbewerbe<extra></extra>"))
+        fig.update_layout(height=max(350, 24 * len(hm) + 120), plot_bgcolor="white",
+                          margin=dict(l=10, r=10, t=10, b=10),
+                          xaxis=dict(side="top", type="category"), yaxis=dict(autorange="reversed"))
+        st.subheader("Wettbewerbe je Sportart")
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        st.caption("Gezählt sind Wettbewerbe mit vergebenen Medaillen (1928 ohne die abgebrochenen "
+                   "10 000 m im Eisschnelllauf).")
+
+    # --- A5 Dominanz
+    else:
+        md = alle_medaillen()
+        c1, c2 = st.columns([2, 1])
+        sport = c1.selectbox("Sportart", sorted(md["sportart"].unique()),
+                             index=sorted(md["sportart"].unique()).index("Langlauf")
+                             if "Langlauf" in set(md["sportart"]) else 0, key="dom_sport")
+        mass = c2.radio("Zählen", ["Alle Medaillen", "Nur Gold"], horizontal=True, key="dom_mass")
+        d = md[md["sportart"] == sport]
+        if mass == "Nur Gold":
+            d = d[d["medaille"] == "Gold"]
+        st.subheader(f"Wer hat {sport} wann dominiert?")
+        hm = d.pivot_table(index="nation", columns="jahr", values="medaille", aggfunc="size",
+                           fill_value=0)
+        hm = hm.loc[hm.sum(axis=1).sort_values(ascending=False).index].head(15)
+        anteil = hm / d.groupby("jahr").size().reindex(hm.columns) * 100
+        fig = go.Figure(go.Heatmap(
+            z=anteil.values, x=[str(c) for c in hm.columns], y=hm.index,
+            text=hm.map(lambda v: str(v) if v else "").values, texttemplate="%{text}",
+            customdata=hm.values,
+            colorscale=[[0, "#ffffff"]] + [[(i + 1) / len(SEQ_BLAU), c] for i, c in enumerate(SEQ_BLAU)],
+            zmin=0, xgap=2, ygap=2, colorbar=dict(title="Anteil %"),
+            hovertemplate="<b>%{y}</b> %{x}: %{customdata} (%{z:.0f} %)<extra></extra>"))
+        fig.update_layout(height=max(320, 26 * len(hm) + 120), plot_bgcolor="white",
+                          margin=dict(l=10, r=10, t=10, b=10),
+                          xaxis=dict(side="top", type="category"), yaxis=dict(autorange="reversed"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
+        st.caption("Zahl = Medaillen der Nation in dieser Sportart; Farbe = Anteil an allen "
+                   "Medaillen der Sportart an diesen Spielen. Die 15 erfolgreichsten Nationen. "
+                   "Grundlage: Gewinnerlisten (Teams zählen je eine Medaille).")
