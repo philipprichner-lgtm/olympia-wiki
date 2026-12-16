@@ -21,7 +21,7 @@ Zweiten Weltkrieg, zwölf Jahre nach Garmisch-Partenkirchen 1936. 671 Athletinne
 28 Nationen traten in 22 Wettbewerben an. Deutschland und Japan waren wegen ihrer Rolle im Krieg
 nicht eingeladen. Zur Athletenzahl weichen die Quellen ab, siehe «Besonderheiten».
 
-← [[1936-garmisch-partenkirchen|1936 Garmisch Partenkirchen]] · [[index|Übersicht]] · [[1952-oslo|1952 Oslo]] →
+← [[1936-garmisch-partenkirchen|1936 Garmisch-Partenkirchen]] · [[index|Übersicht]] · [[1952-oslo|1952 Oslo]] →
 
 ## Überblick
 

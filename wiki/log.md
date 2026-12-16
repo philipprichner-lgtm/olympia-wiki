@@ -207,3 +207,11 @@
 - Deutschland und Japan nicht eingeladen. App: Deutschland-Zeitraum auf 1952 und ab 1992 gesetzt, 1948 bleibt leer.
 - Langlauf ohne Geschlechtsangabe als Männer zugeordnet (Frauen laut Quelle erst ab 1952). Schreibweise Skeleton «Men's individual» ergänzt.
   1952–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Garmisch-Partenkirchen 1936
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1936 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 51 Einträge, 17 Wettbewerbe, 11 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 17 / 17 / 17 = 51.
+- Keine Gleichstände, keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Athleten 646 (Medaillenspiegel-Artikel) vs. 672 (Infobox); Nationen 28 (Infobox, Medaillenspiegel-Artikel) vs. «49» im Fliesstext des Hauptartikels. Übernommen: Infobox.
+- Deutschland 1936 als GER = Deutschland. App: Deutschland-Zeitraum 1936, 1952 und ab 1992 (1928/1932 beim Ingest dieser Jahre ergänzen).
+  1948–2026 danach neu importiert, Daten byte-genau unverändert.
