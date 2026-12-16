@@ -30,6 +30,8 @@
 | `wikipedia-1984-medaillengewinner-2026-12-14.csv` | https://en.wikipedia.org/wiki/List_of_1984_Winter_Olympics_medal_winners | 2026-12-14 | Per SHA-256 identisch mit der Extraktion (`346ebb27…`). |
 | `wikipedia-1980-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1980_Winter_Olympics_medal_table | 2026-12-16 | Gleichstände: Normalschanze (2× Silber, keine Bronze), 1000 m Eisschnelllauf Männer (2× Bronze). Totale 38 / 39 / 38 = 115. |
 | `wikipedia-1980-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1980_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`04bbd80d…`). |
+| `wikipedia-1976-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1976_Winter_Olympics_medal_table | 2026-12-16 | Stand nach Disqualifikation Kulakova (5 km Langlauf Frauen). Totale 37 / 37 / 37 = 111. |
+| `wikipedia-1976-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1976_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`0603fc8a…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -46,3 +48,4 @@ Eckdaten 1992 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1992
 Eckdaten 1988 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1988_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1984 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1984_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1980 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1980_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1976 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1976_Winter_Olympics (nicht als Datei gespeichert).

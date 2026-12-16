@@ -40,6 +40,8 @@ SPIELE = {
            "wettbewerbe": 39},
     1980: {"slug": "1980-lake-placid", "ort": "Lake Placid", "abruf": "2026-12-16",
            "wettbewerbe": 38},
+    1976: {"slug": "1976-innsbruck", "ort": "Innsbruck", "abruf": "2026-12-16",
+           "wettbewerbe": 37},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -197,6 +199,8 @@ WETTBEWERB = {
     "4 × 10 km": "Staffel 4 × 10 km", "4 × 5 km": "Staffel 4 × 5 km",
     "1,000 metres": "1000 m", "1,500 metres": "1500 m", "3,000 metres": "3000 m",
     "5,000 metres": "5000 m",
+    # Schreibweisen 1976
+    "4×10 km": "Staffel 4 × 10 km", "4×5 km": "Staffel 4 × 5 km",
     # Schreibweisen 1988
     "20 kilometre freestyle": "20 km Freistil",
     # Schreibweisen 1994

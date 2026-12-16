@@ -132,3 +132,11 @@
 - Gleichstände Normalschanze (2× Silber) und 1000 m Eisschnelllauf Männer (2× Bronze). Keine nachträglichen Medaillenänderungen.
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1072 Athleten, Hauptartikel 1073. Übernommen: Hauptartikel.
 - Schreibweise «Ice Hockey» ergänzt. 1984–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Innsbruck 1976
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1976 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 111 Einträge, 37 Wettbewerbe, 16 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 37 / 37 / 37 = 111.
+- **Nachträgliche Änderung:** Galina Kulakova (URS) nach Platz 3 über 5 km Langlauf wegen Ephedrin disqualifiziert
+  (erste aberkannte Medaille an Winterspielen); Bronze bei Nina Baldycheva. Datum in der Quelle nicht angegeben.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1123 Athleten, Hauptartikel 1129. Übernommen: Hauptartikel.
+- Schreibweise «4×10 km» (ohne Leerzeichen) ergänzt. 1980–2026 danach neu importiert, Daten byte-genau unverändert.
