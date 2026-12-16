@@ -34,6 +34,8 @@
 | `wikipedia-1976-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1976_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`0603fc8a…`). |
 | `wikipedia-1972-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1972_Winter_Olympics_medal_table | 2026-12-16 | Gleichstand Rodeln Doppelsitzer (2 Gold, kein Silber). Totale 36 / 34 / 35 = 105. |
 | `wikipedia-1972-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1972_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`4c72ad4d…`). |
+| `wikipedia-1968-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1968_Winter_Olympics_medal_table | 2026-12-16 | Drei Gleichstände im Eisschnelllauf (4 zusätzliche Silber, 3 Bronze nicht vergeben). Totale 35 / 39 / 32 = 106. |
+| `wikipedia-1968-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1968_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`c37f5545…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -52,3 +54,4 @@ Eckdaten 1984 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1984
 Eckdaten 1980 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1980_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1976 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1976_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1972 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1972_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1968 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1968_Winter_Olympics (nicht als Datei gespeichert).

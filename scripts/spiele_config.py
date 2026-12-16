@@ -44,6 +44,8 @@ SPIELE = {
            "wettbewerbe": 37},
     1972: {"slug": "1972-sapporo", "ort": "Sapporo", "abruf": "2026-12-16",
            "wettbewerbe": 35},
+    1968: {"slug": "1968-grenoble", "ort": "Grenoble", "abruf": "2026-12-16",
+           "wettbewerbe": 35},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -67,6 +69,7 @@ NATIONEN = {  # englischer Name (Wikipedia) -> (IOC-Code, deutscher Name)
     "South Korea": ("KOR", "Südkorea"), "Australia": ("AUS", "Australien"),
     "Great Britain": ("GBR", "Grossbritannien"), "Czech Republic": ("CZE", "Tschechien"),
     "Slovenia": ("SLO", "Slowenien"), "Spain": ("ESP", "Spanien"),
+    "Romania": ("ROU", "Rumänien"),
     "Brazil": ("BRA", "Brasilien"), "Kazakhstan": ("KAZ", "Kasachstan"),
     "Poland": ("POL", "Polen"), "New Zealand": ("NZL", "Neuseeland"),
     "Finland": ("FIN", "Finnland"), "Latvia": ("LAT", "Lettland"),

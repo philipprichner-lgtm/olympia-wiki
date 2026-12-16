@@ -148,3 +148,11 @@
 - Keine nachträglichen Medaillenänderungen in den Quellen.
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1006 Athleten, Hauptartikel 1010. Übernommen: Hauptartikel.
 - Schreibweisen «3×5 km» und «10000 metres» ergänzt. 1976–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Grenoble 1968
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1968 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 106 Einträge, 35 Wettbewerbe, 15 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 35 / 39 / 32 = 106.
+- Gleichstände Eisschnelllauf: Männer 500 m und 1500 m je 2 Silber, Frauen 500 m 3 Silber; dort keine Bronze.
+- Keine nachträglichen Medaillenänderungen in den Quellen (Disqualifikationen Schranz und DDR-Rodlerinnen erfolgten während der Spiele).
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel Beginn 4. Februar und 1158 Athleten, Hauptartikel 6. Februar und 1163. Übernommen: Hauptartikel.
+- Nation Rumänien (ROU) in Config und App-Weltkarte ergänzt. 1972–2026 danach neu importiert, Daten byte-genau unverändert.
