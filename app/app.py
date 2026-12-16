@@ -142,6 +142,11 @@ if geschlechter:
 
 slug = df_jahr["spiele"].iloc[0]
 ort = slug.split("-", 1)[1].replace("-", " ").title()
+_seite = WIKI / f"{slug}.md"  # genauer Ortsname (z. B. «Cortina d'Ampezzo») aus dem Frontmatter
+if _seite.exists():
+    _m = re.search(r"^ort:\s*(.+)$", _seite.read_text(encoding="utf-8"), re.M)
+    if _m:
+        ort = _m.group(1).strip()
 st.title(f"Olympische Winterspiele {jahr} · {ort}")
 if sportarten or geschlechter:
     st.caption("Gefiltert: " + ", ".join(sportarten + geschlechter))

@@ -12,7 +12,7 @@ Resultate aller Olympischen Winterspiele von 1924 bis 2026. Regeln: siehe `CLAUD
 | 1936 | [[1936-garmisch-partenkirchen\|Garmisch-Partenkirchen]] | Deutschland | stub |
 | 1948 | [[1948-st-moritz\|St. Moritz]] | Schweiz | stub |
 | 1952 | [[1952-oslo\|Oslo]] | Norwegen | stub |
-| 1956 | [[1956-cortina-dampezzo\|Cortina d’Ampezzo]] | Italien | stub |
+| 1956 | [[1956-cortina-dampezzo\|Cortina d’Ampezzo]] | Italien | entwurf |
 | 1960 | [[1960-squaw-valley\|Squaw Valley]] | USA | entwurf |
 | 1964 | [[1964-innsbruck\|Innsbruck]] | Österreich | entwurf |
 | 1968 | [[1968-grenoble\|Grenoble]] | Frankreich | entwurf |

@@ -21,7 +21,7 @@ Die VIII. Olympischen Winterspiele fanden vom 18. bis 28. Februar 1960 in Squaw 
 Kontinente der olympischen Ringe an Winterspielen vertreten. Zur Athletenzahl weichen die Quellen
 ab, siehe «Besonderheiten».
 
-← [[1956-cortina-dampezzo|1956 Cortina Dampezzo]] · [[index|Übersicht]] · [[1964-innsbruck|1964 Innsbruck]] →
+← [[1956-cortina-dampezzo|1956 Cortina d'Ampezzo]] · [[index|Übersicht]] · [[1964-innsbruck|1964 Innsbruck]] →
 
 ## Überblick
 

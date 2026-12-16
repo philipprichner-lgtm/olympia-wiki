@@ -50,6 +50,8 @@ SPIELE = {
            "wettbewerbe": 34},
     1960: {"slug": "1960-squaw-valley", "ort": "Squaw Valley", "abruf": "2026-12-16",
            "wettbewerbe": 27},
+    1956: {"slug": "1956-cortina-dampezzo", "ort": "Cortina d'Ampezzo", "abruf": "2026-12-16",
+           "wettbewerbe": 24},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -137,6 +139,7 @@ WETTBEWERB_SPORT = {
     ("Ski jumping", "normal hill"): "Normalschanze Einzel",
     ("Ski jumping", "large hill"): "Grossschanze Einzel",
     ("Nordic combined", "Men's"): "Einzel",  # Schreibweise 1964
+    ("Figure skating", "Men's"): "Einzel", ("Figure skating", "Ladies'"): "Einzel",  # Schreibweise 1956
     ("Ski jumping", "individual"): "Einzel",  # 1960: nur ein Springen, Schanze in der Quelle nicht genannt
     ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
     ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",

@@ -176,3 +176,13 @@
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 665 Athleten, Hauptartikel 666. Übernommen: Hauptartikel.
 - Skispringen 1960 ohne Schanzenangabe in der Quelle: als «Einzel» übersetzt (nicht als Normal- oder Grossschanze).
 - Schreibweisen «4 × 10 km relay», «3 × 5 km relay» ergänzt. 1964–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Cortina d'Ampezzo 1956
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1956 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 72 Einträge, 24 Wettbewerbe, 13 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 25 / 23 / 24 = 72.
+- Gleichstand Eisschnelllauf 1500 m Männer: zwei Gold (beide URS), kein Silber.
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 821 Athleten, Hauptartikel 825. Übernommen: Hauptartikel.
+- Bob-Schlittennamen («Italy I», «Switzerland I», «USA I») bei der Extraktion aus der Athletenspalte entfernt.
+- App-Titel liest den Ortsnamen jetzt aus dem Frontmatter der Spiele-Seite («Cortina d'Ampezzo» statt «Cortina Dampezzo»).
+- Schreibweisen Eiskunstlauf «Men's» / «Ladies'» ergänzt. 1960–2026 danach neu importiert, Daten byte-genau unverändert.
