@@ -140,3 +140,11 @@
   (erste aberkannte Medaille an Winterspielen); Bronze bei Nina Baldycheva. Datum in der Quelle nicht angegeben.
 - **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1123 Athleten, Hauptartikel 1129. Übernommen: Hauptartikel.
 - Schreibweise «4×10 km» (ohne Leerzeichen) ergänzt. 1980–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Sapporo 1972
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1972 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 105 Einträge, 35 Wettbewerbe, 17 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 36 / 34 / 35 = 105.
+- Gleichstand Rodeln Doppelsitzer: zwei Gold (GDR, ITA), kein Silber.
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 1006 Athleten, Hauptartikel 1010. Übernommen: Hauptartikel.
+- Schreibweisen «3×5 km» und «10000 metres» ergänzt. 1976–2026 danach neu importiert, Daten byte-genau unverändert.

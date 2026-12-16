@@ -32,6 +32,8 @@
 | `wikipedia-1980-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1980_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`04bbd80d…`). |
 | `wikipedia-1976-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1976_Winter_Olympics_medal_table | 2026-12-16 | Stand nach Disqualifikation Kulakova (5 km Langlauf Frauen). Totale 37 / 37 / 37 = 111. |
 | `wikipedia-1976-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1976_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`0603fc8a…`). |
+| `wikipedia-1972-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1972_Winter_Olympics_medal_table | 2026-12-16 | Gleichstand Rodeln Doppelsitzer (2 Gold, kein Silber). Totale 36 / 34 / 35 = 105. |
+| `wikipedia-1972-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1972_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`4c72ad4d…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -49,3 +51,4 @@ Eckdaten 1988 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1988
 Eckdaten 1984 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1984_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1980 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1980_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1976 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1976_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1972 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1972_Winter_Olympics (nicht als Datei gespeichert).
