@@ -167,3 +167,12 @@
 - Neue historische Nation Gesamtdeutsche Mannschaft (EUA) in Config und App (eigene Reihe, nicht mit DDR/BR Deutschland/Deutschland zusammengezählt);
   DDR und BR Deutschland im App-Vergleich jetzt erst ab 1968.
 - Schreibweisen «3 x 5 km relay» und Nordische Kombination «Men's» ergänzt. 1968–2026 danach neu importiert, Daten byte-genau unverändert.
+
+## 2026-12-16 – Ingest Squaw Valley 1960
+- Quellen nach `raw/`: Wikipedia-Medaillenspiegel und Medaillengewinner 1960 (Gewinnerliste per SHA-256 geprüft).
+- Prüfung bestanden: 81 Einträge, 27 Wettbewerbe, 14 Nationen, Medaillen pro Nation = Medaillenspiegel; Totale 28 / 26 / 27 = 81.
+- Gleichstand Eisschnelllauf 1500 m Männer: zwei Gold (NOR, URS), kein Silber.
+- Keine nachträglichen Medaillenänderungen in den Quellen.
+- **Widerspruch Eckdaten:** Medaillenspiegel-Artikel 665 Athleten, Hauptartikel 666. Übernommen: Hauptartikel.
+- Skispringen 1960 ohne Schanzenangabe in der Quelle: als «Einzel» übersetzt (nicht als Normal- oder Grossschanze).
+- Schreibweisen «4 × 10 km relay», «3 × 5 km relay» ergänzt. 1964–2026 danach neu importiert, Daten byte-genau unverändert.

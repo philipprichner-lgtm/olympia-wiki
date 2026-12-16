@@ -37,13 +37,18 @@ def navigation(jahr):
     def seite(j):
         treffer = sorted((ROOT / "wiki" / "spiele").glob(f"{j}-*.md"))
         return treffer[0].stem if treffer else None
+    def name(j, s):
+        # Ortsname aus der Config (z. B. «Cortina d'Ampezzo»), sonst aus dem Dateinamen
+        if j in SPIELE:
+            return f"{j} {SPIELE[j]['ort']}"
+        return s.replace('-', ' ', 1).replace('-', ' ').title()
     i = REIHENFOLGE.index(jahr)
     teile = []
-    if i > 0 and (s := seite(REIHENFOLGE[i - 1])):
-        teile.append(f"← [[{s}|{s.replace('-', ' ', 1).replace('-', ' ').title()}]]")
+    if i > 0 and (s := seite(j := REIHENFOLGE[i - 1])):
+        teile.append(f"← [[{s}|{name(j, s)}]]")
     teile.append("[[index|Übersicht]]")
-    if i + 1 < len(REIHENFOLGE) and (s := seite(REIHENFOLGE[i + 1])):
-        teile.append(f"[[{s}|{s.replace('-', ' ', 1).replace('-', ' ').title()}]] →")
+    if i + 1 < len(REIHENFOLGE) and (s := seite(j := REIHENFOLGE[i + 1])):
+        teile.append(f"[[{s}|{name(j, s)}]] →")
     return " · ".join(teile)
 
 

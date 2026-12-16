@@ -48,6 +48,8 @@ SPIELE = {
            "wettbewerbe": 35},
     1964: {"slug": "1964-innsbruck", "ort": "Innsbruck", "abruf": "2026-12-16",
            "wettbewerbe": 34},
+    1960: {"slug": "1960-squaw-valley", "ort": "Squaw Valley", "abruf": "2026-12-16",
+           "wettbewerbe": 27},
 }
 REIHENFOLGE = [1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964, 1968, 1972, 1976, 1980,
                1984, 1988, 1992, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
@@ -135,6 +137,7 @@ WETTBEWERB_SPORT = {
     ("Ski jumping", "normal hill"): "Normalschanze Einzel",
     ("Ski jumping", "large hill"): "Grossschanze Einzel",
     ("Nordic combined", "Men's"): "Einzel",  # Schreibweise 1964
+    ("Ski jumping", "individual"): "Einzel",  # 1960: nur ein Springen, Schanze in der Quelle nicht genannt
     ("Biathlon", "20 km"): "Einzel", ("Biathlon", "15 km"): "Einzel",
     ("Biathlon", "10 km"): "Sprint", ("Biathlon", "7.5 km"): "Sprint",
     ("Biathlon", "4 × 7.5 km"): "Staffel", ("Biathlon", "4 x 7.5 km"): "Staffel", ("Nordic combined", "Individual"): "Einzel",
@@ -210,6 +213,8 @@ WETTBEWERB = {
     "5,000 metres": "5000 m",
     # Schreibweisen 1976
     "4×10 km": "Staffel 4 × 10 km", "4×5 km": "Staffel 4 × 5 km",
+    # Schreibweisen 1960
+    "4 × 10 km relay": "Staffel 4 × 10 km", "3 × 5 km relay": "Staffel 3 × 5 km",
     # Schreibweisen 1964
     "3 x 5 km relay": "Staffel 3 × 5 km",
     # Schreibweisen 1972

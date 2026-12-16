@@ -38,6 +38,8 @@
 | `wikipedia-1968-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1968_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`c37f5545…`). |
 | `wikipedia-1964-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1964_Winter_Olympics_medal_table | 2026-12-16 | Stand nach IOC-Klärung 2013 (Paarlauf: 2 Silber EUA/CAN, Bronze USA); Zeichen ‡ entfernt. Totale 34 / 39 / 31 = 104. |
 | `wikipedia-1964-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1964_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`969526c8…`). |
+| `wikipedia-1960-medaillenspiegel-2026-12-16.csv` | https://en.wikipedia.org/wiki/1960_Winter_Olympics_medal_table | 2026-12-16 | Gleichstand Eisschnelllauf 1500 m Männer (2 Gold, kein Silber). Totale 28 / 26 / 27 = 81. |
+| `wikipedia-1960-medaillengewinner-2026-12-16.csv` | https://en.wikipedia.org/wiki/List_of_1960_Winter_Olympics_medal_winners | 2026-12-16 | Per SHA-256 identisch mit der Extraktion (`3bc347e3…`). |
 
 Eckdaten 2022 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/2022_Winter_Olympics (nicht als Datei gespeichert).
 
@@ -58,3 +60,4 @@ Eckdaten 1976 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1976
 Eckdaten 1972 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1972_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1968 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1968_Winter_Olympics (nicht als Datei gespeichert).
 Eckdaten 1964 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1964_Winter_Olympics (nicht als Datei gespeichert).
+Eckdaten 1960 zusätzlich aus der Infobox von https://en.wikipedia.org/wiki/1960_Winter_Olympics (nicht als Datei gespeichert).
